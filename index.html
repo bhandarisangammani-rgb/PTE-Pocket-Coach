@@ -1,0 +1,2397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1430">
+<title>PTE Pocket Coach · Reading FIB &amp; Collocation Studio</title>
+<style>
+:root{
+  --bg:#f5f7fc;
+  --paper:#ffffff;
+  --ink:#152541;
+  --muted:#687792;
+  --line:#e1e8f2;
+  --blue:#495def;
+  --indigo:#3b43b6;
+  --mint:#10b981;
+  --amber:#f59e0b;
+  --red:#e45b67;
+  --shadow:0 12px 35px rgba(25,43,89,.065);
+  --sidebar-bg:#0c1734;
+  --sidebar-ink:#b4c1dd;
+  --sidebar-hover:#17264a;
+  --sidebar-active:#3344a5;
+  --sidebar-border:#304169;
+  --sidebar-muted:#9daccc;
+  --sidebar-label:#8193bc;
+  --soft-bg:#edf0ff;
+  --soft-ink:#434aba;
+  --pill-bg:#e8ebff;
+  --pill-ink:#424ac1;
+  --avatar-bg:#dde3ff;
+  --avatar-ink:#4145b6;
+  --table-head:#f3f6fc;
+  --table-border:#e9eef6;
+  --hint-bg:#fff8e9;
+  --hint-border:#ffe8b2;
+  --hint-ink:#8a5a11;
+  --tip-bg:#eafaf4;
+  --tip-border:#c7efe1;
+  --tip-ink:#206a51;
+  --choice-border:#dee5f0;
+  --choice-ink:#334460;
+  --letter-bg:#eef1f8;
+  --letter-ink:#7785a0;
+  --detail-bg:#f4f6fc;
+  --word-bg:#f5f6ff;
+  --word-border:#c9d0ec;
+  --word-ink:#3d4ea4;
+  --passage-bg:#f7f9fd;
+  --flash-grad-a:#ffffff;
+  --flash-grad-b:#f6f7ff;
+  --image-area-bg:#f8faff;
+  --image-area-border:#bdc7e3;
+  --colloc-extra-bg:#f8faff;
+  --colloc-extra-border:#e0e6f6;
+  --answer-card-bg:#f4f8ff;
+  --answer-card-border:#dce5f6;
+  --danger-bg:#fff0f1;
+  --danger-ink:#be3b49;
+  --badge-done-bg:#e8faf1;
+  --badge-done-ink:#138359;
+  --mobile-head-bg:#f5f7fcee;
+  --mobile-nav-bg:#ffffff;
+  --mobile-nav-border:#e4e9f3;
+  --mobile-nav-ink:#7b89a5;
+  --modal-shade:#071027b8;
+  --toast-bg:#14254b;
+  --toast-ink:#ffffff;
+  --focus-ring:#b9beff;
+  --zoom:1
+}
+
+[data-theme="night"]{
+  --bg:#090f1d;
+  --paper:#111b30;
+  --ink:#e7eefc;
+  --muted:#95a7c7;
+  --line:#223252;
+  --blue:#6b7eff;
+  --indigo:#8392ff;
+  --mint:#34d399;
+  --amber:#fbbf24;
+  --red:#fb7185;
+  --shadow:0 14px 36px rgba(2,6,16,.55);
+  --sidebar-bg:#070c17;
+  --sidebar-ink:#a7b8d8;
+  --sidebar-hover:#121e36;
+  --sidebar-active:#2b3b8c;
+  --sidebar-border:#233558;
+  --sidebar-muted:#8597ba;
+  --sidebar-label:#6e80a4;
+  --soft-bg:#1b2847;
+  --soft-ink:#9eb0ff;
+  --pill-bg:#1b2847;
+  --pill-ink:#a6b7ff;
+  --avatar-bg:#213157;
+  --avatar-ink:#b8c7ff;
+  --table-head:#17233d;
+  --table-border:#1f2e4d;
+  --hint-bg:#29200d;
+  --hint-border:#594316;
+  --hint-ink:#fcd37c;
+  --tip-bg:#0d2821;
+  --tip-border:#195243;
+  --tip-ink:#6ee7b7;
+  --choice-border:#25375a;
+  --choice-ink:#d8e3f8;
+  --letter-bg:#1a2742;
+  --letter-ink:#93a5c6;
+  --detail-bg:#16223b;
+  --word-bg:#172440;
+  --word-border:#2d406b;
+  --word-ink:#a8b8ff;
+  --passage-bg:#142038;
+  --flash-grad-a:#131f37;
+  --flash-grad-b:#182644;
+  --image-area-bg:#121d33;
+  --image-area-border:#324875;
+  --colloc-extra-bg:#131f37;
+  --colloc-extra-border:#25375c;
+  --answer-card-bg:#14213a;
+  --answer-card-border:#26395e;
+  --danger-bg:#2e141b;
+  --danger-ink:#fda4af;
+  --badge-done-bg:#0e2a22;
+  --badge-done-ink:#6ee7b7;
+  --mobile-head-bg:#090f1dee;
+  --mobile-nav-bg:#0d1527;
+  --mobile-nav-border:#1f2e4d;
+  --mobile-nav-ink:#8798b8;
+  --modal-shade:#030712cc;
+  --toast-bg:#1b2b4b;
+  --toast-ink:#f1f5ff;
+  --focus-ring:#5266ff
+}
+
+*{box-sizing:border-box}
+html{font-size:calc(15px * var(--zoom, 1))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1rem;transition:background-color .2s ease,color .2s ease;overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+a{color:var(--blue)}
+.app{min-height:100vh}
+
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:262px;background:var(--sidebar-bg);color:#fff;padding:22px 15px;overflow-y:auto;z-index:20;border-right:1px solid var(--sidebar-border)}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 10px 20px}
+.logo{width:46px;height:46px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(140deg,#6676ff,#17d9be);font-size:23px;flex-shrink:0}
+.brand b{font-size:1.08rem;color:#fff}
+.brand small{display:block;color:var(--sidebar-muted);margin-top:2px;font-size:.8rem}
+.sideLabel{font-size:.68rem;font-weight:800;letter-spacing:1.6px;color:var(--sidebar-label);margin:18px 12px 8px}
+.nav{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border:0;color:var(--sidebar-ink);padding:11px 12px;border-radius:12px;font-size:.92rem;font-weight:650;margin-bottom:2px}
+.nav:hover{background:var(--sidebar-hover);color:#fff}
+.nav.active{color:#fff;background:var(--sidebar-active)}
+.nav .glyph{width:23px;text-align:center;font-size:1.2rem}
+.sidebarFoot{border:1px solid var(--sidebar-border);border-radius:15px;padding:13px;color:var(--sidebar-ink);font-size:.8rem;line-height:1.6;margin-top:20px;background:rgba(255,255,255,.02)}
+.sidebarFoot b{color:#fff}
+
+.main{margin-left:262px;min-height:100vh;padding:24px clamp(18px,4vw,52px) 76px;max-width:1560px;overflow-wrap:anywhere;word-break:break-word}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.topControls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.controlCluster{display:inline-flex;align-items:center;gap:5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px 7px;box-shadow:var(--shadow)}
+.controlCluster .zoomReadout{font-size:.78rem;font-weight:800;min-width:44px;text-align:center;color:var(--ink)}
+.eyebrow{letter-spacing:1.9px;text-transform:uppercase;font-size:.73rem;font-weight:800;color:var(--blue)}
+h1{font-size:clamp(1.7rem,3.2vw,2.65rem);letter-spacing:-1.3px;line-height:1.14;margin:8px 0 10px}
+h2{font-size:1.55rem;letter-spacing:-.6px;margin:0 0 10px}
+h3{margin:0 0 10px;font-size:1.12rem}
+p{line-height:1.65;margin:8px 0;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:.8rem}
+.pill{background:var(--pill-bg);color:var(--pill-ink);padding:7px 12px;border-radius:50px;font-weight:800;font-size:.74rem;display:inline-flex;gap:7px;align-items:center}
+.avatar{height:38px;width:38px;border-radius:50%;background:var(--avatar-bg);display:grid;place-items:center;font-weight:850;color:var(--avatar-ink);font-size:.86rem}
+
+.hero{background:linear-gradient(115deg,#142555,#3534a4 70%,#5443c7);color:#fff;border-radius:24px;padding:31px;display:flex;justify-content:space-between;align-items:center;gap:15px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-120px;width:330px;height:330px;border-radius:50%;border:55px solid #ffffff0d;pointer-events:none}
+.hero h1{max-width:640px;color:#fff}
+.hero p{max-width:550px;color:#c9d3f6}
+.hero .pill{background:#ffffff23;color:#fff}
+.heroArt{width:135px;height:135px;border-radius:30px;background:#ffffff1b;display:grid;place-items:center;font-size:72px;transform:rotate(9deg);flex-shrink:0}
+
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:780;display:inline-flex;align-items:center;gap:8px;justify-content:center;font-size:.92rem}
+.primary{background:var(--blue);color:#fff}
+.primary:hover{filter:brightness(1.07)}
+.darkBtn{background:#fff;color:#333c9d}
+.soft{background:var(--soft-bg);color:var(--soft-ink)}
+.outline{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.danger{background:var(--danger-bg);color:var(--danger-ink)}
+.btn.sm{font-size:.8rem;padding:8px 11px;border-radius:9px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.stat{display:flex;gap:14px;align-items:center}
+.statIcon{width:50px;height:50px;border-radius:15px;background:var(--soft-bg);display:grid;place-items:center;font-size:23px;flex-shrink:0}
+.stat strong{font-size:1.85rem;display:block;letter-spacing:-1px}
+.stat span{font-size:.8rem;color:var(--muted)}
+
+.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 15px;flex-wrap:wrap}
+.sectionHead h2{margin:0}
+.cycleGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.cycleCard{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:var(--shadow);position:relative;overflow:hidden;color:var(--ink)}
+.cycleCard:hover{transform:translateY(-2px);border-color:var(--blue)}
+.cycleCard strong{font-size:1.25rem;display:block;margin:10px 0 5px}
+.cycleCard p{font-size:.86rem;margin:3px 0}
+.cycleCard .index{display:inline-block;font-size:.8rem;color:var(--soft-ink);background:var(--soft-bg);padding:7px 11px;border-radius:9px;font-weight:800}
+.cycleCard .bar{height:6px;border-radius:6px;background:var(--line);margin-top:20px;overflow:hidden}
+.cycleCard .bar i{display:block;height:100%;background:linear-gradient(90deg,#4f5eef,#21bdb0)}
+
+.chapterGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.chapter{border:1px solid var(--line);background:var(--paper);border-radius:17px;padding:17px;text-align:left;box-shadow:var(--shadow);min-height:150px;color:var(--ink)}
+.chapter:hover{border-color:var(--blue)}
+.chapter .num{color:var(--blue);font-size:.8rem;font-weight:900}
+.chapter strong{display:block;font-size:1.06rem;margin:14px 0 7px}
+.chapter p{font-size:.8rem;margin:0}
+
+.crumbs{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.8rem;margin-bottom:15px;flex-wrap:wrap}
+.crumbs button{border:0;background:none;padding:0;color:var(--blue);font-weight:800}
+.back{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stack{display:grid;gap:17px}
+.lessonLead{border-left:4px solid var(--blue);padding:13px 18px;background:var(--soft-bg);border-radius:0 13px 13px 0;line-height:1.7;color:var(--ink)}
+.ruleTable{width:100%;border-collapse:collapse;line-height:1.45;font-size:.86rem}
+.ruleTable th{text-align:left;color:var(--muted);font-size:.73rem;text-transform:uppercase;letter-spacing:.7px;background:var(--table-head)}
+.ruleTable th,.ruleTable td{padding:12px;border-bottom:1px solid var(--table-border);vertical-align:top}
+.ruleTable tr:last-child td{border-bottom:0}
+.hint{background:var(--hint-bg);border:1px solid var(--hint-border);border-radius:13px;padding:13px 15px;color:var(--hint-ink);font-size:.86rem;line-height:1.6}
+.tip{background:var(--tip-bg);border:1px solid var(--tip-border);border-radius:13px;padding:13px 15px;color:var(--tip-ink);font-size:.86rem;line-height:1.6}
+
+.lessonLayout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px}
+.stickyCard{position:sticky;top:18px;align-self:start}
+.lessonSection{margin-top:18px}
+.question{padding:18px 0;border-bottom:1px solid var(--table-border)}
+.question:last-child{border:0}
+.qTop{display:flex;gap:11px;align-items:flex-start}
+.qNo{display:grid;place-items:center;background:var(--soft-bg);border-radius:9px;width:30px;height:30px;color:var(--soft-ink);flex-shrink:0;font-size:.8rem;font-weight:850}
+.qSentence{line-height:1.6;font-weight:650}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.choice{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:10px;border:1px solid var(--choice-border);text-align:left;background:var(--paper);font-size:.86rem;color:var(--choice-ink)}
+.choice .letter{background:var(--letter-bg);border-radius:6px;padding:4px 7px;font-size:.73rem;font-weight:800;color:var(--letter-ink)}
+.choice.selected{border-color:var(--blue);background:var(--soft-bg)}
+.choice.good{border-color:var(--mint);background:var(--tip-bg)}
+.choice.bad{border-color:var(--red);background:var(--danger-bg)}
+.answerDetail{font-size:.86rem;padding:12px;border-radius:10px;margin-top:11px;line-height:1.6;background:var(--detail-bg)}
+.answerDetail b{color:var(--blue)}
+
+.progress{height:8px;background:var(--line);border-radius:12px;overflow:hidden}
+.progress i{display:block;background:linear-gradient(90deg,#5a64ff,#21c0a8);height:100%;transition:width .25s}
+.wordBank{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.word{padding:9px 11px;border:1px solid var(--word-border);border-radius:9px;color:var(--word-ink);background:var(--word-bg);font-weight:750;font-size:.86rem}
+.word.used{opacity:.36}
+.word.active{background:var(--blue);color:#fff}
+.passage{line-height:2.5;font-size:1rem;padding:15px;background:var(--passage-bg);border-radius:12px;border:1px solid var(--line)}
+.blank{display:inline-block;border:1px dashed var(--blue);border-radius:7px;background:var(--paper);color:var(--blue);padding:1px 8px;min-width:73px;text-align:center;font-weight:800;margin:1px 3px;line-height:1.8}
+.blank.active{background:var(--soft-bg);border-style:solid}
+
+.flashGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:11px}
+.flash{min-height:118px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,var(--flash-grad-a),var(--flash-grad-b));padding:15px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:8px;color:var(--ink)}
+.flash:hover{border-color:var(--blue)}
+.flash strong{font-size:1.05rem}
+.flash small{color:var(--muted);font-size:.76rem}
+
+.search{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--paper);color:var(--ink)}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.select{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--ink);max-width:100%}
+.empty{text-align:center;color:var(--muted);padding:30px}
+
+.imageArea{min-height:190px;border:2px dashed var(--image-area-border);border-radius:15px;background:var(--image-area-bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:15px;cursor:pointer;text-align:center}
+.imageArea img{max-height:320px;max-width:100%;object-fit:contain;border-radius:10px}
+.field label{display:block;font-weight:800;font-size:.8rem;margin-bottom:7px;color:var(--ink)}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);background:var(--paper)}
+.field textarea{min-height:100px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.libraryList{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:13px}
+.libraryItem{border:1px solid var(--line);border-radius:13px;padding:12px;background:var(--paper);cursor:pointer;text-align:left;color:var(--ink)}
+.libraryItem img{width:100%;height:115px;object-fit:cover;background:var(--soft-bg);border-radius:9px}
+.libraryItem strong{display:block;margin:9px 0 5px}
+.libraryItem small{color:var(--muted)}
+
+.modalShade{position:fixed;inset:0;background:var(--modal-shade);display:grid;place-items:center;z-index:100;padding:15px}
+.modal{background:var(--paper);color:var(--ink);border-radius:20px;max-width:680px;max-height:92vh;overflow:auto;width:100%;padding:22px;border:1px solid var(--line)}
+.close{float:right;border:0;background:var(--soft-bg);color:var(--ink);border-radius:9px;padding:8px 11px}
+.modal img{max-width:100%;max-height:45vh;object-fit:contain;border-radius:12px}
+.notice{font-size:.8rem;color:var(--muted);line-height:1.7}
+.mobileHeader{display:none}
+.mobileNav{display:none}
+.hidden{display:none!important}
+.tag{color:var(--soft-ink);background:var(--soft-bg);border-radius:8px;padding:6px 9px;font-size:.74rem;font-weight:800}
+.toast{position:fixed;right:22px;bottom:22px;background:var(--toast-bg);color:var(--toast-ink);padding:12px 18px;border-radius:12px;z-index:150;box-shadow:0 10px 35px #0a17404a;font-size:.86rem;max-width:360px;border:1px solid var(--line)}
+.resultScore{font-size:2.5rem;font-weight:850;letter-spacing:-1.5px;color:var(--blue)}
+.accordion{border-bottom:1px solid var(--line);padding:12px 0}
+.accordion summary{font-weight:780;cursor:pointer}
+.accordion p{font-size:.86rem}
+.badgeDone{font-size:.74rem;background:var(--badge-done-bg);color:var(--badge-done-ink);border-radius:9px;padding:4px 8px;font-weight:750}
+.mobileOnly{display:none}
+
+.answerGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:11px;margin-top:12px}
+.answerCard{border:1px solid var(--answer-card-border);border-radius:14px;padding:14px;background:var(--answer-card-bg)}
+.answerCard p{font-size:.86rem;margin:7px 0;line-height:1.55}
+.collocExtra{background:var(--colloc-extra-bg);border:1px solid var(--colloc-extra-border);border-radius:12px;padding:12px;margin-top:7px;font-size:.8rem}
+.collocNote{border-top:1px solid var(--colloc-extra-border);padding:8px 0}
+.collocNote:first-of-type{border-top:0}
+.collocNote p{font-size:.8rem;margin:4px 0;overflow-wrap:anywhere}
+.collocExtra b{display:block;margin-bottom:5px}
+.flashWrap{min-width:0}
+.flashWrap .flash{height:100%}
+
+@media(max-width:1020px){
+  .sidebar{width:225px}
+  .main{margin-left:225px;padding:24px}
+  .lessonLayout{grid-template-columns:1fr}
+  .stickyCard{position:static}
+}
+@media(max-width:740px){
+  .sidebar{display:none}
+  .main{margin:0;padding:16px 15px 108px}
+  .mobileHeader{display:flex;position:sticky;top:0;z-index:30;background:var(--mobile-head-bg);backdrop-filter:blur(15px);justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);gap:8px;flex-wrap:wrap}
+  .mobileHeader strong{font-size:1.05rem}
+  .mobileNav{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-around;z-index:35;background:var(--mobile-nav-bg);border-top:1px solid var(--mobile-nav-border);padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 25px #16295815}
+  .mobileNav button{border:0;background:none;display:flex;align-items:center;flex-direction:column;gap:3px;color:var(--mobile-nav-ink);font-size:.66rem;font-weight:800;padding:5px 7px;min-width:50px}
+  .mobileNav button .nIcon{font-size:1.25rem}
+  .mobileNav button.active{color:var(--blue)}
+  .top{display:none}
+  .hero{padding:23px;min-height:190px}
+  .hero h1{font-size:1.75rem}
+  .heroArt{display:none}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .box{padding:17px}
+  .stat{gap:9px}
+  .stat strong{font-size:1.5rem}
+  .statIcon{width:40px;height:40px}
+  .cycleGrid{grid-template-columns:1fr 1fr;gap:10px}
+  .cycleCard{padding:14px}
+  .cycleCard strong{font-size:1.05rem}
+  .cycleCard p{font-size:.8rem}
+  .chapterGrid{grid-template-columns:1fr}
+  .chapter{min-height:110px}
+  .choices{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .ruleTable{font-size:.8rem}
+  .ruleTable th,.ruleTable td{padding:9px 6px}
+  .flashGrid{grid-template-columns:1fr 1fr}
+  .flash{min-height:100px}
+  .mobileOnly{display:block}
+  .sectionHead{margin-top:24px}
+  .answerGrid{grid-template-columns:1fr}
+  .answerCard{padding:13px}
+  .field textarea{min-height:65px}
+  .imageArea img{max-height:290px;object-fit:contain}
+}
+@media(max-width:380px){
+  .cycleGrid{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .flashGrid{grid-template-columns:1fr 1fr}
+  .hero{min-height:0}
+}
+ .grammarVisual{margin:13px 0;padding:15px;border:1px solid var(--line);background:var(--paper);border-radius:14px}.grammarFlow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}.grammarFlow span{padding:7px 10px;background:var(--soft-bg);border-radius:8px;font-size:.84rem;color:var(--ink)}
+
+/* Reveal answers first; explanations are opt-in for every screenshot blank. */
+.explainFold{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.explainFold summary{list-style:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border-radius:10px;padding:10px 14px;background:var(--soft-bg);color:var(--soft-ink);font-weight:800;font-size:.87rem;user-select:none}
+.explainFold summary::-webkit-details-marker{display:none}
+.explainFold summary:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.explainFold[open] summary{background:var(--pill-bg)}
+.explainFold .explainBody{padding-top:10px}
+.explainFold .explainBody p{margin:8px 0}
+</style>
+</head>
+<body>
+<header class="mobileHeader">
+  <div style="display:flex;align-items:center;gap:8px">
+    <span class="logo" style="width:32px;height:32px;font-size:17px;border-radius:10px">📘</span>
+    <strong>PTE Pocket Coach</strong>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px">
+    <button class="btn sm outline" onclick="adjustZoom(-0.1)" title="Zoom out">A-</button>
+    <span class="small muted" id="mobileZoomLabel">100%</span>
+    <button class="btn sm outline" onclick="adjustZoom(0.1)" title="Zoom in">A+</button>
+    <button class="btn sm soft" id="mobileThemeBtn" onclick="toggleTheme()" title="Toggle Day / Night theme">🌙</button>
+  </div>
+</header>
+
+<div class="sidebar">
+  <div class="brand">
+    <div class="logo">📘</div>
+    <div>
+      <b>PTE Pocket Coach</b>
+      <small>Reading FIB &amp; Collocations</small>
+    </div>
+  </div>
+  <div class="sideLabel">YOUR WORKSPACE</div>
+  <nav id="desktopNav"></nav>
+  <div class="sidebarFoot">
+    <b>🧠 Teacher's 3-Step Rule</b><br>
+    Grammar → Word partner → Meaning. Your Gemini key, word bank, collocations, and saved screenshots stay stored on this device.
+  </div>
+</div>
+
+<div class="app"><main id="view" class="main"></main></div>
+<nav class="mobileNav" id="mobileNav"></nav>
+<div id="toast" class="toast hidden"></div>
+<div id="modalRoot"></div>
+
+<script>
+'use strict';
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+
+// --- Day / Night Theme & Zoom Controls ---
+const THEME_KEY = 'pte_pocket_theme_v1';
+const ZOOM_KEY = 'pte_pocket_zoom_v1';
+const GEMINI_KEY_STORAGE = 'pte_gemini_api_key_v1';
+const GEMINI_MODEL_STORAGE = 'pte_gemini_model_v1';
+const GEMINI_MODELS = [
+  { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash' },
+  { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash Lite' },
+  { id: 'gemini-3-flash-preview', label: 'Gemini 3 Flash Preview' },
+  { id: 'gemini-3.1-pro', label: 'Gemini 3.1 Pro' },
+  { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen (if available)' },
+  { id: 'gemini-4-neon', label: 'Gemini 4 Neon (if available)' }
+];
+let availableGeminiModels = null;
+let geminiConnectionMessage = '';
+let geminiTestBusy = false;
+let geminiAutoFallback = localStorage.getItem('pte_gemini_auto_fallback') !== 'no';
+let geminiLastSuccessModel = '';
+let geminiRequestStatus = '';
+let activeGeminiController=null;
+let geminiCanceled=false;
+function cancelGeminiAnalysis(){geminiCanceled=true;if(activeGeminiController)activeGeminiController.abort();geminiRequestStatus='Cancelling…';const el=document.getElementById('geminiLiveRequestStatus');if(el)el.textContent=geminiRequestStatus;}
+function setGeminiAutoFallback(value){geminiAutoFallback=!!value;try{localStorage.setItem('pte_gemini_auto_fallback',value?'yes':'no')}catch(e){}render();}
+function geminiFallbackList(){
+  // Only two requests maximum. Prefer a fast Flash-Lite fallback, not Pro/thinking models.
+  const discovered=(availableGeminiModels||[]).map(x=>x.id);
+  const lite=discovered.find(x=>/gemini-3\.5-flash-lite/i.test(x)) || discovered.find(x=>/flash-lite/i.test(x)) || 'gemini-3.5-flash-lite';
+  const flash=discovered.find(x=>/gemini-3\.8-flash$/i.test(x)) || 'gemini-3.8-flash';
+  const eligible=[lite,flash].filter(x=>x!==geminiModel);
+  return [geminiModel,...eligible].filter((v,i,a)=>v&&a.indexOf(v)===i).slice(0,2);
+}
+function geminiIsTemporaryError(status,body){
+  const msg=String(body?.error?.message||'');
+  return status===503||status===502||status===504||status===500||(/high demand|overloaded|temporarily unavailable|try again later|service unavailable/i.test(msg));
+}
+function geminiIsModelUnavailable(status,body){return status===404 || (status===400&&/model (is not found|not supported|not available)/i.test(String(body?.error?.message||'')))};
+let rememberGeminiKey = Boolean(localStorage.getItem('pte_gemini_remember_key') === 'yes');
+
+let currentTheme = localStorage.getItem(THEME_KEY) || 'day';
+let currentZoom = parseFloat(localStorage.getItem(ZOOM_KEY) || '1');
+if (!Number.isFinite(currentZoom) || currentZoom < 0.8 || currentZoom > 1.5) currentZoom = 1;
+
+let apiKey = (sessionStorage.getItem(GEMINI_KEY_STORAGE) || localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+let geminiModel = (localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-3.8-flash').trim();
+// Support models returned by Google rather than rejecting unknown but valid IDs.
+if (!/^[a-zA-Z0-9._-]{3,90}$/.test(geminiModel)) geminiModel = 'gemini-3.8-flash';
+if (localStorage.getItem(GEMINI_KEY_STORAGE)) rememberGeminiKey = true;
+
+function applyThemeAndZoom() {
+  document.documentElement.setAttribute('data-theme', currentTheme === 'night' ? 'night' : 'day');
+  document.documentElement.style.setProperty('--zoom', String(currentZoom));
+  const pct = Math.round(currentZoom * 100) + '%';
+  const dz = document.getElementById('desktopZoomLabel');
+  const mz = document.getElementById('mobileZoomLabel');
+  if (dz) dz.textContent = pct;
+  if (mz) mz.textContent = pct;
+  const dt = document.getElementById('desktopThemeBtn');
+  const mt = document.getElementById('mobileThemeBtn');
+  if (dt) dt.textContent = currentTheme === 'night' ? '☀️ Day' : '🌙 Night';
+  if (mt) mt.textContent = currentTheme === 'night' ? '☀️' : '🌙';
+}
+
+function toggleTheme() {
+  currentTheme = currentTheme === 'night' ? 'day' : 'night';
+  try { localStorage.setItem(THEME_KEY, currentTheme); } catch (e) {}
+  applyThemeAndZoom();
+  toast(currentTheme === 'night' ? 'Night theme enabled' : 'Day theme enabled');
+}
+
+function adjustZoom(delta) {
+  const next = Math.min(1.5, Math.max(0.8, Math.round((currentZoom + delta) * 10) / 10));
+  currentZoom = next;
+  try { localStorage.setItem(ZOOM_KEY, String(currentZoom)); } catch (e) {}
+  applyThemeAndZoom();
+  toast('Zoom set to ' + Math.round(currentZoom * 100) + '%');
+}
+
+function resetZoom() {
+  currentZoom = 1;
+  try { localStorage.setItem(ZOOM_KEY, '1'); } catch (e) {}
+  applyThemeAndZoom();
+  toast('Zoom reset to 100%');
+}
+
+function saveGeminiKey(val, showToast = false) {
+  const clean = String(val ?? '').trim();
+  apiKey = clean;
+  try {
+    if (clean) sessionStorage.setItem(GEMINI_KEY_STORAGE, clean);
+    else sessionStorage.removeItem(GEMINI_KEY_STORAGE);
+    if (clean && rememberGeminiKey) localStorage.setItem(GEMINI_KEY_STORAGE, clean);
+    else localStorage.removeItem(GEMINI_KEY_STORAGE);
+  } catch (e) { toast('Browser blocked key storage. This key will last only until the page closes.'); }
+  if (showToast) toast(clean ? 'Gemini API key set for this browser session.' : 'Gemini key cleared.');
+}
+function toggleGeminiRemember(yes) {
+  rememberGeminiKey = Boolean(yes);
+  try { localStorage.setItem('pte_gemini_remember_key', rememberGeminiKey ? 'yes' : 'no'); } catch(e) {}
+  saveGeminiKey(apiKey);
+  toast(rememberGeminiKey ? 'Remember key enabled. Do not use on shared devices.' : 'Key will be cleared when this browser session ends.');
+}
+function saveGeminiModel(val) {
+  const clean = String(val ?? '').trim();
+  if (/^[a-zA-Z0-9._-]{3,90}$/.test(clean)) {
+    geminiModel = clean;
+    try { localStorage.setItem(GEMINI_MODEL_STORAGE, clean); } catch (e) {}
+    geminiConnectionMessage = '';
+    toast('Selected model: ' + clean);
+  }
+}
+async function discoverGeminiModels() {
+  const key = (document.getElementById('geminiKeyInput')?.value || apiKey).trim();
+  if (!key) { geminiConnectionMessage = 'Enter your Gemini API key first.'; render(); return; }
+  saveGeminiKey(key);
+  geminiTestBusy = true; geminiConnectionMessage = 'Checking models available to this API key…'; render();
+  try {
+    const ctrl = new AbortController(); const timeout = setTimeout(() => ctrl.abort(), 16000);
+    let res;
+    try { res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100', { headers:{'x-goog-api-key':key}, signal:ctrl.signal }); }
+    finally { clearTimeout(timeout); }
+    const result = await res.json().catch(() => ({}));
+    if (!res.ok) throw Error(result.error?.message || 'Model discovery returned HTTP ' + res.status);
+    const models = (result.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => ({ id: m.name.replace(/^models\//,''), label: (m.displayName || m.name.replace(/^models\//,'')) + ' (' + m.name.replace(/^models\//,'') + ')' }));
+    if (!models.length) throw Error('No models with generateContent access were returned for your key.');
+    availableGeminiModels = models;
+    if (!models.some(m=>m.id===geminiModel)) saveGeminiModel(models[0].id);
+    geminiConnectionMessage = models.length + ' models listed. Choose one, then press Test connection. Listing a model does not guarantee generation quota.';
+  } catch(e) { geminiConnectionMessage = 'Model discovery failed: ' + e.message; }
+  finally { geminiTestBusy = false; render(); }
+}
+async function testGeminiConnection() {
+  geminiTestBusy = true; geminiConnectionMessage='Testing a small Gemini text request…'; render();
+  try { const reply = await callGeminiAPI({promptText:'Reply with exactly: PTE OK',expectJson:false,maxOutputTokens:60});
+    geminiConnectionMessage = '✅ Gemini connection successful. Response: ' + reply.slice(0,70);
+  } catch(e) { geminiConnectionMessage='❌ Connection test failed: '+e.message; }
+  finally { geminiTestBusy=false; render(); }
+}
+function geminiKeyPanelHTML(contextNote = '') {
+  const hasKey = Boolean(apiKey);
+  const models = availableGeminiModels || GEMINI_MODELS;
+  const current = models.some(m=>m.id===geminiModel) ? models : [{id:geminiModel,label:geminiModel},...models];
+  return `<div class="box" style="margin-top:16px;border-left:4px solid var(--blue)">
+    <div class="toolbar" style="justify-content:space-between"><h3 style="margin:0">🔑 Gemini API Connection</h3><span class="pill">${hasKey ? '✓ Key entered' : 'No key'}</span></div>
+    <p class="small">${esc(contextNote || 'Save screenshots offline. Online AI analysis requires a working Gemini API key and model quota.')}</p>
+    <div class="two" style="margin-top:10px">
+      <div class="field"><label for="geminiKeyInput">Gemini API key</label><input type="password" id="geminiKeyInput" placeholder="AIza…" value="${esc(apiKey)}" autocomplete="off" oninput="saveGeminiKey(this.value)"></div>
+      <div class="field"><label for="geminiModelSelect">AI model</label><select id="geminiModelSelect" class="select" style="width:100%" onchange="saveGeminiModel(this.value)">${current.map(m=>`<option value="${esc(m.id)}" ${geminiModel===m.id?'selected':''}>${esc(m.label)}</option>`).join('')}</select></div>
+    </div>
+    <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" ${rememberGeminiKey?'checked':''} onchange="toggleGeminiRemember(this.checked)"> Remember my API key on this device (not secure on shared devices)</label>
+    <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:9px"><input type="checkbox" ${geminiAutoFallback?'checked':''} onchange="setGeminiAutoFallback(this.checked)"> Fast fallback when busy (maximum 2 models, shorter timeouts)</label>
+    ${geminiLastSuccessModel?`<p class="small" style="color:var(--mint)">✓ Last answer generated by ${esc(geminiLastSuccessModel)}</p>`:''}
+    ${geminiRequestStatus?`<p class="small" role="status">${esc(geminiRequestStatus)}</p>`:''}
+    <div class="toolbar" style="margin-top:12px"><button class="btn primary sm" onclick="saveGeminiKey(document.getElementById('geminiKeyInput')?.value || apiKey, true);render()">Use key</button><button class="btn outline sm" onclick="discoverGeminiModels()" ${geminiTestBusy?'disabled':''}>🔎 Find my models</button><button class="btn soft sm" onclick="testGeminiConnection()" ${geminiTestBusy?'disabled':''}>🔌 Test connection</button><button class="btn danger sm" onclick="saveGeminiKey('',true);geminiConnectionMessage='';render()">Clear key</button></div>
+    <p id="geminiLiveRequestStatus" class="small" role="status">${esc(geminiRequestStatus)}</p>
+    ${geminiConnectionMessage?`<p class="hint" role="status" style="margin-top:12px">${esc(geminiConnectionMessage)}</p>`:''}
+    <p class="notice">No credit card is needed for offline features. AI access depends on your Google project, the selected model and its available quota. Browser-side keys are not fully secure; use a personal device only. <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>.</p>
+  </div>`;
+}
+
+// --- Gemini API Helper (Text + Vision) ---
+async function callGeminiAPI({ promptText, imageDataUrl = '', maxOutputTokens = 2500, expectJson = true }) {
+  const key = (document.getElementById('geminiKeyInput')?.value || apiKey || '').trim();
+  if (!key) throw new Error('No Gemini API key configured. Enter your Gemini API key in the connection panel.');
+  saveGeminiKey(key, false);
+  const parts=[];
+  if(imageDataUrl){
+    const match=imageDataUrl.match(/^data:([^;]+);base64,(.+)$/);
+    if(!match)throw new Error('Screenshot image could not be prepared for Gemini. Upload it again.');
+    parts.push({inlineData:{mimeType:match[1]||'image/jpeg',data:match[2]}});
+  }
+  parts.push({text:promptText});
+  const body={contents:[{role:'user',parts}],generationConfig:{maxOutputTokens,...(expectJson?{responseMimeType:'application/json'}:{})}};
+  const candidates=geminiAutoFallback?geminiFallbackList():[geminiModel];
+  geminiCanceled=false;
+  const failures=[];
+  for(let i=0;i<candidates.length;i++){
+    const model=candidates[i];
+    geminiRequestStatus=`Trying ${model} (${i+1}/${candidates.length})…`;
+    if(state.page==='images'||state.page==='words'){
+      const e=document.getElementById('geminiLiveRequestStatus');if(e)e.textContent=geminiRequestStatus;
+    }
+    const ctrl=new AbortController();activeGeminiController=ctrl;
+    const limitMs=imageDataUrl?(i===0?16000:12000):(i===0?12000:9000);
+    const timeout=setTimeout(()=>ctrl.abort('timeout'),limitMs);
+    let res;
+    try{
+      res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{
+        method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body),signal:ctrl.signal
+      });
+    }catch(e){
+      clearTimeout(timeout);activeGeminiController=null;
+      if(geminiCanceled) {geminiRequestStatus='';throw new Error('Cancelled by you.');}
+      if(e.name==='AbortError' && i+1<candidates.length){
+        failures.push(model+': timeout');
+        geminiRequestStatus=model+' took too long. Trying '+candidates[i+1]+'…';
+        const live=document.getElementById('geminiLiveRequestStatus');if(live)live.textContent=geminiRequestStatus;
+        continue;
+      }
+      geminiRequestStatus='';
+      throw new Error(e.name==='AbortError'?'Gemini was too slow. Fast mode stopped this request; try another model later.':'Network/browser blocked the Gemini request: '+e.message);
+    }
+    clearTimeout(timeout);activeGeminiController=null;
+    if(geminiCanceled)throw new Error('Cancelled by you.');
+    const data=await res.json().catch(()=>({}));
+    if(res.ok){
+      const candParts=data?.candidates?.[0]?.content?.parts||[];
+      const rawText=candParts.filter(p=>typeof p.text==='string'&&!p.thought).map(p=>p.text).join('\n').trim()||candParts.map(p=>p.text||'').join('\n').trim();
+      if(!rawText){geminiRequestStatus='';throw new Error('Gemini returned an empty response with '+model+'.');}
+      geminiLastSuccessModel=model;
+      geminiRequestStatus=`Answered using ${model}`;
+      return rawText;
+    }
+    const providerMessage=String(data.error?.message||`API HTTP ${res.status}`);
+    const transient=geminiIsTemporaryError(res.status,data);
+    const unavailable=geminiIsModelUnavailable(res.status,data);
+    const quotaLimited=res.status===429;
+    failures.push(`${model}: ${providerMessage.slice(0,130)}`);
+    // Invalid credentials, project quota, or unsafe requests won't recover with another model.
+    if(res.status===401||res.status===403||res.status===429||(!transient&&!unavailable)){
+      geminiRequestStatus='';
+      let msg=providerMessage;
+      if(res.status===401||res.status===403)msg='API key or project access denied. '+providerMessage;
+      if(quotaLimited)msg='Google API quota/rate limit reached for this project. '+providerMessage;
+      throw new Error(msg);
+    }
+    if(i+1<candidates.length){
+      geminiRequestStatus=`${model} is busy/unavailable. Switching to ${candidates[i+1]}…`;
+      const live=document.getElementById('geminiLiveRequestStatus');if(live)live.textContent=geminiRequestStatus;
+    }
+  }
+  geminiRequestStatus='';
+  throw new Error('Fast mode stopped after '+candidates.length+' model attempts. Google was busy/unavailable: '+failures.join(' | ')+'. Try again later or use Google AI Studio directly.');
+}
+
+// --- Curriculum, Collocations, Quizzes & Passages ---
+const DAYS = [
+  { name: 'Verb Forms', icon: '⚡', tag: 'V1 · V2 · V3 · V-ing', theme: 'Auxiliaries, passives, participles and time' },
+  { name: 'Prepositions', icon: '🧩', tag: 'Word partnerships', theme: 'Dependent and contrasting prepositions' },
+  { name: 'Word Forms', icon: '🔤', tag: 'Noun · Verb · Adj · Adv', theme: 'Suffixes and high-precision word families' },
+  { name: 'Grammar Logic', icon: '🧠', tag: 'Agreement · Parallelism', theme: 'Hidden subjects and indirect questions' },
+  { name: 'Collocations', icon: '🔗', tag: 'Academic word pairs', theme: 'High-frequency natural expressions and chunks' },
+  { name: 'Context Clues', icon: '🧭', tag: 'Contrast · Cause · Result', theme: 'Reading the logical flow of the passage' },
+  { name: 'Mixed Mock', icon: '🏆', tag: 'Dropdown + Drag & Drop', theme: 'Combined timed practice' }
+];
+
+const CYCLE_NAMES = [
+  'Build the Foundations',
+  'Grow Your Accuracy',
+  'Advanced Academic English',
+  'Exam-Level Reasoning',
+  'Mastery & Speed'
+];
+
+const CYCLE_DESC = [
+  'Learn core patterns with clear, practical examples.',
+  'Strengthen tricky forms, collocations, and word combinations.',
+  'Handle dense academic passages and close distractors.',
+  'Solve hidden subjects, subtle context, and precision vocabulary.',
+  'Combine all skills with rich exercises and timed challenges.'
+];
+
+const FACTS = [
+  [
+    { head: 'The four verb forms', rows: [['V1 (base)', 'write, take, go, conduct'], ['V2 (past)', 'wrote, took, went, conducted'], ['V3 (participle)', 'written, taken, gone, conducted'], ['V-ing', 'writing, taking, going, conducting']], tip: 'MODAL + V1 • HAVE/BE + V3 • PREPOSITION + V-ING' },
+    { head: 'Helping verb & participle detective', rows: [['Have/has/had + V3', 'has written, have conducted'], ['Be + V3 (passive)', 'was written, are tested'], ['Be + V-ing (continuous)', 'is writing, are evaluating'], ['Modal + V1', 'should write, can mitigate'], ['Modal + be + V3', 'should be written, must be verified'], ['Have as main verb + noun', 'might have advice, have concerns']], tip: 'HAVE has two jobs: OWN a noun or HELP a V3.' }
+  ],
+  [
+    { head: 'Essential academic prepositions & partners', rows: [['Depend on / rely on', 'depend on empirical evidence'], ['Associated with / linked to', 'associated with higher productivity'], ['Attributed to', 'attributed to structural shifts'], ['Contribute to + V-ing / noun', 'contribute to improving outcomes'], ['Committed to + V-ing / noun', 'committed to reducing emissions'], ['Result in vs. result from', 'result in delay / result from neglect']], tip: 'RESULT IN = effect/outcome. RESULT FROM = cause/origin.' },
+    { head: 'TO as infinitive vs. TO as preposition', rows: [['Want / aim / seek to + V1', 'aim to achieve accuracy'], ['Look forward to + V-ing / noun', 'look forward to receiving feedback'], ['Object / adhere to + V-ing / noun', 'adhere to safety standards'], ['Prone / resistant / subject to', 'prone to failure, subject to review']], tip: 'When TO is a preposition, use a noun or -ING after it.' }
+  ],
+  [
+    { head: 'Word family parts of speech', rows: [['Noun', 'analysis, efficiency, emergence, viability'], ['Verb', 'analyse, optimise, emerge, substantiate'], ['Adjective', 'analytical, efficient, significant, viable'], ['Adverb', 'analytically, efficiently, significantly, markedly']], tip: 'Noun NAMES; Verb ACTS; Adjective DESCRIBES; Adverb MODIFIES.' },
+    { head: 'Suffix clues & trap checks', rows: [['-tion, -ment, -ity, -ness', 'typically nouns (viability, allocation)'], ['-ive, -able, -ous, -al', 'often adjectives (some -al words are nouns)'], ['-ly', 'mostly adverbs (note: friendly, costly are adj.)'], ['-ise/-ize, -ify, -en', 'often verbs (mitigate ends in -ate)']], tip: 'Check BOTH sides of the blank and verify meaning before choosing.' }
+  ],
+  [
+    { head: 'Find the grammatical head subject', rows: [['The quality of products', 'is (head = quality)'], ['A number of students', 'are (a number of = several)'], ['The number of applicants', 'is (the number of = single count)'], ['Each / neither of the studies', 'has / is (singular focus)'], ['Uncountable nouns', 'equipment, evidence, data (formal sg.) / research'], ['Relative pronouns', 'researchers who conduct... (plural antecedent)']], tip: 'Ignore prepositional phrases between subject and verb.' },
+    { head: 'Parallelism & indirect questions', rows: [['Parallel verbs / nouns', 'collecting, analysing, and interpreting data'], ['Parallel adjectives', 'accurate, transparent, and verifiable'], ['Correlative pairs', 'both... and..., not only... but also...'], ['Indirect questions', 'asked why the system failed (not "did fail")'], ['Embedded clauses', 'determine how variables interact']], tip: 'AND joins matching grammatical structures.' }
+  ],
+  [
+    { head: 'High-value PTE academic collocations', rows: [['Draw / reach conclusions', 'draw conclusions from data'], ['Conduct / carry out research', 'conduct longitudinal research'], ['Shed light on', 'shed light on underlying mechanisms'], ['Pose a threat / challenge', 'pose a serious threat to biodiversity'], ['Raise awareness', 'raise public awareness of risks'], ['Provide insights into', 'provide insights into consumer behaviour'], ['Bridge the gap', 'bridge the gap between theory and practice'], ['Exert influence over / on', 'exert considerable influence over policy']], tip: 'Learn word pairs together so natural combinations jump out immediately.' },
+    { head: 'Precision verbs & near-synonyms', rows: [['Acquire vs. attain', 'acquire knowledge / attain a target'], ['Infer vs. imply', 'readers infer / evidence implies'], ['Mitigate vs. exacerbate', 'mitigate harm / exacerbate tension'], ['Adapt vs. adopt', 'adapt to change / adopt a policy'], ['Substantiate vs. warrant', 'substantiate a claim / warrant investigation']], tip: 'Grammar narrows the choices; academic collocation and context lock in the exact word.' }
+  ],
+  [
+    { head: 'CARS transition signals', rows: [['Contrast / concession', 'however, nevertheless, whereas, albeit'], ['Addition', 'furthermore, moreover, in addition'], ['Result / consequence', 'therefore, consequently, thereby, hence'], ['Similarity', 'likewise, similarly, by extension'], ['Condition / exception', 'provided that, unless, notwithstanding'], ['Sequence / time', 'subsequently, previously, meanwhile']], tip: 'Ask: Are the two ideas contrasting, adding, or showing cause and effect?' },
+    { head: 'Clause vs. phrase transitions', rows: [['Although / though + clause', 'although demand rose sharply'], ['Despite / in spite of + noun / -ing', 'despite rising costs'], ['Thereby + V-ing', 'thereby lowering operational expenses'], ['In lieu of / rather than', 'used in lieu of a manual inspection']], tip: 'Look right after the blank: a full clause vs. a noun/V-ing rules out wrong connectors.' }
+  ],
+  [
+    { head: '5-step PTE Reading FIB routine', rows: [['1. Scan surroundings', 'read immediately before and after the blank'], ['2. Predict part of speech', 'verb, noun, adjective, adverb, preposition, connector'], ['3. Check grammar & partners', 'agreement, tense, voice, collocation'], ['4. Test context logic', 'contrast, cause-effect, or nuance'], ['5. Re-read full sentence', 'verify smooth flow and check remaining bank words']], tip: 'Grammar → Word Partner → Context Meaning.' }
+  ]
+];
+
+const ADVANCED = [
+  ['Complex verb chains', 'Reduced clauses & tense', 'Perfect participles', 'Hidden passive structures', 'Auxiliary traps'],
+  ['Dependent combinations', 'Prepositions with changing meanings', 'Complex academic phrases', 'Result in vs. result from', 'Formal expressions'],
+  ['Confusing word families', 'Economic vs. economical', 'Substantial vs. substantive', 'Implication vs. implementation', 'Nuanced vocabulary'],
+  ['Advanced agreement', 'Each, either & neither', 'Relative clauses', 'Nested subjects', 'Formal parallelism'],
+  ['Academic collocations', 'Verb-noun & adj-noun pairs', 'Prepositional chunks', 'Nuance & register', 'High-frequency exam pairs'],
+  ['Implicit contrast', 'Concessions & consequences', 'Academic argument flow', 'Paragraph-level logic', 'Close transition choices'],
+  ['Combined foundations', 'Intermediate timed practice', 'Advanced paragraph mock', 'Exam-style elimination', 'Mastery challenge']
+];
+
+// Rich Collocation Bank (zero personal interference or partner terms; expanded academic & everyday collocations)
+const COLLOC = [
+  ["take into account", "consider as a relevant factor", "The budget takes travel costs into account.", "Academic"],
+  ["surge in demand", "sharp, sudden rise in demand", "There was a surge in demand for renewable power.", "Economy"],
+  ["social mobility", "ability to move between social strata", "Access to quality education supports social mobility.", "Society"],
+  ["severe shortage of", "serious lack or scarcity of something", "The region faces a severe shortage of skilled technicians.", "Society"],
+  ["increase the risk of", "make an undesirable outcome more likely", "Chronic sleep loss can increase the risk of errors.", "Health"],
+  ["hailed as", "widely praised or acclaimed as", "The method was hailed as a major breakthrough.", "Academic"],
+  ["marred by", "spoiled or damaged by flaws", "The early trial was marred by incomplete records.", "Academic"],
+  ["managed to", "succeeded in doing something difficult", "The engineers managed to finish testing ahead of schedule.", "Grammar"],
+  ["shed light on", "clarify or help explain a mystery", "New evidence sheds light on how habits form.", "Research"],
+  ["parenting strategies", "approaches or methods used in raising children", "Researchers compared parenting strategies across households.", "Society"],
+  ["attribute A to B", "state that B caused A", "Analysts attributed the delay to supply bottlenecks.", "Research"],
+  ["correspond to", "match, align with, or be equivalent to", "Measured readings correspond closely to model predictions.", "Research"],
+  ["connected to", "linked or related to something", "High stress levels can be connected to poor sleep.", "Health"],
+  ["dependent on", "reliant on a condition or resource", "Crop yields remain heavily dependent on seasonal rainfall.", "Grammar"],
+  ["invest in", "commit money, time, or effort for future gain", "The municipality continues to invest in public transit.", "Economy"],
+  ["concentrate on", "focus attention or effort on one task", "Students should concentrate on high-frequency patterns.", "Grammar"],
+  ["dissatisfied with", "unhappy or displeased with something", "Many commuters were dissatisfied with frequent delays.", "Society"],
+  ["commit to + V-ing", "dedicate oneself to an ongoing action", "The institute committed to publishing open datasets.", "Grammar"],
+  ["draw conclusions", "form judgments or deductions from evidence", "It is premature to draw conclusions from a small sample.", "Research"],
+  ["conduct research", "carry out systematic investigations", "Teams conduct research across multiple field sites.", "Research"],
+  ["pose a threat", "present a danger or potential harm", "Habitat loss poses a serious threat to native species.", "Environment"],
+  ["address concerns", "respond to or resolve worries or objections", "The revised guideline addresses safety concerns.", "Academic"],
+  ["provide insights into", "offer clear understanding of a topic", "The survey provides insights into study habits.", "Research"],
+  ["increase efficiency", "raise output relative to input or effort", "Better scheduling increases operational efficiency.", "Technology"],
+  ["result in", "lead to a specific outcome or effect", "Sudden pressure drops can result in system trips.", "Grammar"],
+  ["result from", "originate from or be caused by something", "The equipment fault resulted from a loose terminal.", "Grammar"],
+  ["contribute to + V-ing", "help bring about or advance a result", "Regular review contributes to retaining complex rules.", "Grammar"],
+  ["in accordance with", "in compliance with rules or standards", "All inspections were carried out in accordance with safety codes.", "Academic"],
+  ["in conjunction with", "together with or jointly with another body", "The workshop ran in conjunction with the university.", "Research"],
+  ["at the expense of", "by sacrificing or harming something else", "Rapid expansion should not come at the expense of quality.", "Academic"],
+  ["in lieu of", "instead of or in place of something", "Staff received compensatory time in lieu of overtime pay.", "Academic"],
+  ["on behalf of", "as a representative of someone or a group", "The coordinator submitted the report on behalf of the department.", "Academic"],
+  ["in light of", "taking newly available facts into account", "In light of recent findings, the team updated the protocol.", "Academic"],
+  ["reach a consensus", "arrive at general group agreement", "After hours of debate, the panel reached a consensus.", "Academic"],
+  ["bridge the gap", "reduce a divide between two sides or levels", "Practical labs bridge the gap between theory and application.", "Society"],
+  ["exert influence over", "exercise power or effect on someone or something", "Media narratives can exert strong influence over public opinion.", "Society"],
+  ["mitigate risks", "reduce the severity or likelihood of hazards", "Early warning checks help mitigate operational risks.", "Technology"],
+  ["alleviate suffering", "ease pain, hardship, or distress", "Timely medical care helps alleviate patient suffering.", "Health"],
+  ["exacerbate a problem", "make an existing difficulty worse", "Ignoring minor faults can exacerbate a problem later.", "Academic"],
+  ["foster innovation", "encourage creativity and new solutions", "Open collaboration helps foster innovation in engineering.", "Technology"],
+  ["undermine confidence", "weaken trust or belief gradually", "Repeated inaccuracies can undermine public confidence.", "Academic"],
+  ["substantiate a claim", "support a statement with solid evidence", "The authors cited three trials to substantiate their claim.", "Research"],
+  ["warrant investigation", "be important enough to justify study", "An unexpected anomaly warrants further investigation.", "Research"],
+  ["retain information", "keep knowledge or facts in memory", "Spaced repetition helps learners retain information longer.", "Learning"],
+  ["allocate resources", "assign funds, time, or materials purposefully", "Managers must allocate resources to high-priority tasks.", "Economy"],
+  ["economic growth", "expansion in an economy's output over time", "Infrastructure upgrades can support sustainable economic growth.", "Economy"],
+  ["economical to operate", "cost-effective or inexpensive to run", "The updated design is economical to operate year-round.", "Technology"],
+  ["chronic disease", "long-term or persistent medical condition", "Preventive habits help manage the risk of chronic disease.", "Health"],
+  ["health benefits", "positive effects on physical or mental well-being", "Brisk walking delivers clear health benefits.", "Health"],
+  ["advice on", "guidance or recommendations about a subject", "The manual offers practical advice on calibration.", "Academic"],
+  ["having been + V3", "perfect passive participle showing prior action", "Having been calibrated, the meter gave accurate readings.", "Grammar"],
+  ["is being + V3", "present continuous passive action", "The new software module is being tested this week.", "Grammar"],
+  ["more specifically", "to state something with greater precision", "More specifically, the study compares rural and urban clinics.", "Transitions"],
+  ["furthermore", "in addition to what was just stated", "Furthermore, the system lowers maintenance costs.", "Transitions"],
+  ["nevertheless", "in spite of what was just said", "The route was steep; nevertheless, the crew reached camp.", "Transitions"],
+  ["thereby + V-ing", "as a result of that action, thereby causing...", "The filter removes fine dust, thereby extending equipment life.", "Transitions"],
+  ["inherent in", "naturally and permanently part of something", "Some degree of measurement error is inherent in every sensor.", "Academic"],
+  ["insofar as", "to the extent or degree that", "The conclusion holds insofar as the assumptions remain valid.", "Transitions"],
+  ["subject to", "dependent on or conditional upon something", "Final approval is subject to technical review.", "Academic"],
+  ["resistant to", "able to withstand or resist an effect", "Treated surfaces are resistant to moisture and corrosion.", "Technology"],
+  ["draw a distinction between", "clearly separate or contrast two concepts", "The lecture draws a distinction between correlation and causation.", "Research"],
+  ["take precautions", "take safety steps in advance to prevent harm", "Technicians always take precautions before opening panels.", "Academic"],
+  ["abundant resources", "plentiful supplies of useful materials", "The region possesses abundant renewable water resources.", "Environment"],
+  ["provide evidence of", "supply proof or indicators of something", "Core samples provide evidence of past climate shifts.", "Research"],
+  ["make a significant contribution to", "play a major part in achieving a result", "Clear documentation makes a significant contribution to reliability.", "Academic"],
+  ["in the absence of", "when something is lacking or not present", "In the absence of clear data, avoid hasty claims.", "Research"],
+  ["yield promising results", "produce encouraging outcomes", "The initial prototype yielded promising results.", "Research"],
+  ["albeit + adjective/phrase", "although or even if, used concisely", "The solution proved effective, albeit expensive at first.", "Transitions"],
+  ["notwithstanding + noun", "despite or regardless of something", "Notwithstanding tight deadlines, quality remained high.", "Transitions"],
+  ["an increase in demand", "growth in buyer or user demand", "An increase in demand prompted higher production capacity.", "Economy"],
+  ["prone to failure", "likely to fail or break down under stress", "Unshielded cables can be prone to electrical interference.", "Technology"],
+  ["culminate in", "reach a final point or outcome", "Months of testing culminated in a successful deployment.", "Academic"],
+  ["stem from", "originate or arise from a specific source", "Many reading errors stem from rushing past context clues.", "Research"],
+  ["adhere to standards", "follow established rules or specifications", "All contractors must adhere to strict quality standards.", "Academic"],
+  ["gain traction", "become popular, accepted, or influential", "The new study method quickly gained traction among learners.", "Learning"],
+  ["weigh the pros and cons", "compare advantages and disadvantages carefully", "Before deciding, weigh the pros and cons of each option.", "Academic"],
+  ["meet a deadline", "finish work by the agreed time", "Careful planning helps the team meet every deadline.", "Academic"],
+  ["set a precedent", "establish an example for future cases", "The ruling set an important precedent for data privacy.", "Society"],
+  ["narrow down options", "reduce choices to the most relevant ones", "Eliminating wrong grammar forms helps narrow down options fast.", "Learning"],
+  ["bear in mind", "remember and consider an important point", "Bear in mind that context can shift word meaning.", "Academic"],
+  ["fuel speculation", "increase rumours, debate, or guesses", "Delayed results often fuel speculation among observers.", "Society"],
+  ["spark debate", "trigger lively discussion or argument", "The policy proposal sparked debate across the sector.", "Society"],
+  ["reap the benefits", "enjoy positive results from past effort", "Consistent daily practice helps learners reap the benefits.", "Learning"],
+  ["cope with pressure", "handle stress or demanding conditions effectively", "Structured routines make it easier to cope with exam pressure.", "Learning"],
+  ["account for", "explain the reason for or make up a specific proportion of", "Administrative costs account for nearly a quarter of the annual budget.", "Grammar"],
+  ["adhere to", "follow rules, standards, or guidelines faithfully", "All site personnel must adhere to strict electrical safety procedures.", "Grammar"],
+  ["adapt to", "adjust behaviour or systems to fit new conditions", "The schedule had to adapt to sudden weather changes.", "Grammar"],
+  ["conform to", "comply with established rules, norms, or specifications", "The finished installation must conform to national wiring standards.", "Grammar"],
+  ["correspond with", "match or align closely in quantity, form, or meaning", "The measured voltage drop corresponds with the simulated load flow.", "Grammar"],
+  ["deviate from", "depart from an expected standard, norm, or baseline", "Readings that deviate from the baseline require immediate inspection.", "Grammar"],
+  ["excel at", "perform exceptionally well in a skill or subject", "Consistent daily practice helps learners excel at reading comprehension.", "Grammar"],
+  ["refrain from", "deliberately stop oneself from doing something", "Participants were asked to refrain from guessing randomly without checking clues.", "Grammar"],
+  ["subscribe to", "support or accept a theory, view, or principle", "Few researchers still subscribe to that outdated model.", "Grammar"],
+  ["in compliance with", "following laws, regulations, or official instructions", "The facility operates in full compliance with environmental regulations.", "Grammar"],
+  ["prior to", "before a particular time, event, or stage", "Conduct continuity and insulation checks prior to energising the feeder.", "Grammar"],
+  ["corroborate findings", "confirm or support results with independent evidence", "Independent lab trials corroborated the initial findings.", "Research"],
+  ["elucidate a concept", "make an unclear or complex idea easy to understand", "The diagram helps elucidate how feedback loops stabilise the system.", "Research"],
+  ["substantiate claims", "provide solid evidence to prove a statement is true", "The authors cited empirical data to substantiate their claims.", "Research"],
+  ["warrant scrutiny", "be important or unusual enough to deserve careful examination", "Anomalous readings warrant close scrutiny before drawing conclusions.", "Research"],
+  ["facilitate learning", "make a process or action easier and smoother", "Structured flashcards facilitate learning high-frequency word pairs.", "Research"],
+  ["impede progress", "slow down or obstruct development or movement", "Missing baseline data can impede progress during analysis.", "Research"],
+  ["reinforce a pattern", "strengthen an existing trend, habit, or relationship", "Repeated exposure reinforces a pattern in long-term memory.", "Research"],
+  ["undermine validity", "weaken the soundness, logic, or credibility of an argument", "Biased sampling can undermine the validity of a study.", "Research"],
+  ["proliferate rapidly", "increase in number or spread quickly", "Digital study tools have proliferated rapidly in recent years.", "Research"],
+  ["reconcile discrepancies", "resolve differences or conflicts between two sets of data", "Engineers reconciled the discrepancies between meter logs and estimates.", "Research"],
+  ["stipulate conditions", "specify required terms or rules clearly in an agreement", "The contract stipulates clear conditions for equipment testing.", "Research"],
+  ["scrutinise evidence", "examine facts or data closely and critically", "Reviewers scrutinised the evidence before accepting the conclusion.", "Research"]
+];
+
+// Personal collocations & extra meanings/examples
+let personalCollocs = [];
+try {
+  const stored = JSON.parse(localStorage.getItem('pte_personal_collocations_v2') || '[]');
+  if (Array.isArray(stored)) personalCollocs = stored.filter(x => Array.isArray(x) && x.length === 4);
+} catch (e) {}
+
+const phraseKey = s => String(s || '').normalize('NFKC').trim().toLowerCase()
+  .replace(/[’‘]/g, "'").replace(/\s+/g, ' ').replace(/[.!?]+$/, '');
+
+let collocNotes = {};
+try {
+  const stored = JSON.parse(localStorage.getItem('pte_colloc_notes_v1') || '{}');
+  if (stored && typeof stored === 'object' && !Array.isArray(stored)) collocNotes = stored;
+} catch (e) {}
+
+let collocEditorPhrase = '';
+function allCollocations() { return [...COLLOC, ...personalCollocs]; }
+function findCollocation(phrase) { return allCollocations().find(x => phraseKey(x[0]) === phraseKey(phrase)); }
+
+function saveCollocationNotes() {
+  for(const [k,v] of Object.entries(collocNotes)) cloudQueue('colloc_note',k,v);
+  try { localStorage.setItem('pte_colloc_notes_v1', JSON.stringify(collocNotes)); }
+  catch (e) { toast('Could not save your extra meanings. Check browser storage.'); }
+}
+
+function appendCollocationNote(phrase, meaning, example) {
+  const key = phraseKey(phrase), m = meaning.trim(), ex = example.trim();
+  if (!m && !ex) return false;
+  const list = Array.isArray(collocNotes[key]) ? collocNotes[key] : [];
+  if (list.some(x => phraseKey(x.meaning || '') === phraseKey(m) && phraseKey(x.example || '') === phraseKey(ex))) return false;
+  collocNotes[key] = [...list, { meaning: m, example: ex }];
+  saveCollocationNotes();
+  return true;
+}
+
+function startCollocationNote(id) {
+  const row = allCollocations()[id];
+  if (!row) return;
+  collocEditorPhrase = row[0];
+  render();
+  const phrase = document.getElementById('ownPhrase');
+  if (phrase) {
+    phrase.value = row[0];
+    document.getElementById('collocForm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('ownMeaning')?.focus();
+  }
+}
+
+function showDuplicateHint() {
+  const phrase = document.getElementById('ownPhrase')?.value || '';
+  const found = findCollocation(phrase);
+  const hint = document.getElementById('collocDuplicateHint');
+  if (hint) {
+    hint.textContent = found
+      ? `✓ “${found[0]}” already exists. Your new meaning and/or example will be added to that card, not duplicated.`
+      : 'New phrase: add a meaning and example to make a new card.';
+  }
+}
+
+function addPersonalCollocation() {
+  const phrase = (document.getElementById('ownPhrase')?.value || '').trim();
+  const meaning = (document.getElementById('ownMeaning')?.value || '').trim();
+  const example = (document.getElementById('ownExample')?.value || '').trim();
+  const category = (document.getElementById('ownCategory')?.value || 'My collocations').trim();
+  if (!phrase) { toast('Enter a collocation phrase.'); return; }
+  const found = findCollocation(phrase);
+  if (found) {
+    if (!meaning && !example) { toast('This collocation already exists. Enter an extra meaning or sentence example.'); return; }
+    const added = appendCollocationNote(found[0], meaning, example);
+    if (!added) { toast('That same meaning and example are already saved on this card.'); return; }
+    collocEditorPhrase = '';
+    render();
+    toast('Added to existing card: ' + found[0]);
+    return;
+  }
+  if (!meaning || !example) { toast('For a new phrase, add both its meaning and an example sentence.'); return; }
+  personalCollocs.push([phrase, meaning, example, category || 'My collocations']);
+  collocEditorPhrase = '';
+  savePersonalCollocations();
+  render();
+  toast('New collocation added: ' + phrase);
+}
+
+function savePersonalCollocations() {
+  for(const x of personalCollocs) cloudQueue('collocation',phraseKey(x[0]),x);
+  try { localStorage.setItem('pte_personal_collocations_v2', JSON.stringify(personalCollocs)); }
+  catch (e) { toast('Could not save. Browser storage may be full.'); }
+}
+
+async function removePersonalCollocation(i) {
+  if (!await appConfirm('Remove this personal collocation?')) return;
+  const removed = personalCollocs.splice(i, 1)[0];
+  if(removed) cloudQueue('collocation',phraseKey(removed[0]),null,true);
+  savePersonalCollocations();
+  render();
+}
+
+async function removeCollocationNoteByIndex(id, i) {
+  const phrase = allCollocations()[id]?.[0];
+  if (!phrase) return;
+  if (!await appConfirm('Remove this extra meaning or example?')) return;
+  const key = phraseKey(phrase), notes = collocNotes[key] || [];
+  notes.splice(i, 1);
+  if (notes.length) collocNotes[key] = notes;
+  else {delete collocNotes[key];cloudQueue('colloc_note',key,null,true);}
+  saveCollocationNotes();
+  render();
+}
+
+function downloadPersonalCollocations() {
+  download('pte_my_collocations.json', JSON.stringify({ version: 2, items: personalCollocs, extra_notes: collocNotes }, null, 2), 'application/json');
+}
+
+async function importPersonalCollocations(file) {
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    const items = Array.isArray(data) ? data : data.items;
+    if (!Array.isArray(items)) throw new Error('Not a valid collocations file');
+    let added = 0, notesAdded = 0;
+    for (const x of items) {
+      if (!Array.isArray(x) || x.length < 3) continue;
+      const y = x.slice(0, 4).map(v => String(v || '').trim());
+      y[3] = y[3] || 'My collocations';
+      if (y.slice(0, 3).some(v => !v)) continue;
+      const exists = findCollocation(y[0]);
+      if (exists) { if (appendCollocationNote(exists[0], y[1], y[2])) notesAdded++; continue; }
+      personalCollocs.push(y);
+      added++;
+    }
+    if (data.extra_notes && typeof data.extra_notes === 'object' && !Array.isArray(data.extra_notes)) {
+      for (const [phrase, notes] of Object.entries(data.extra_notes)) {
+        const found = findCollocation(phrase);
+        if (!found || !Array.isArray(notes)) continue;
+        for (const n of notes) {
+          if (n && appendCollocationNote(found[0], String(n.meaning || ''), String(n.example || ''))) notesAdded++;
+        }
+      }
+    }
+    savePersonalCollocations();
+    render();
+    toast(`${added} new cards, ${notesAdded} extra meanings/examples imported`);
+  } catch (e) {
+    toast('Could not import: ' + e.message);
+  }
+}
+
+// --- Quizzes & Passages ---
+const QUIZ = [
+  [
+    ['Scientists have _____ new evidence about climate change.', ['discover', 'discovered', 'discovering', 'discovery'], 1, 'Perfect auxiliary have + V3 (discovered).'],
+    ['The equipment is being _____ before installation.', ['test', 'testing', 'tested', 'tests'], 2, 'Being + V3 forms the continuous passive (tested).'],
+    ['The physician might have useful _____ for patients.', ['advised', 'advice', 'advising', 'advise'], 1, 'Have means possess, so a noun (advice) is required.'],
+    ['Researchers should _____ the findings carefully.', ['analysed', 'analysing', 'analyse', 'analysis'], 2, 'Modal should + base verb V1 (analyse).'],
+    ['The students are _____ the experiment.', ['conducted', 'conducting', 'conduct', 'conduction'], 1, 'Are + V-ing indicates active continuous action.'],
+    ['The documents have been _____ by the committee.', ['review', 'reviewing', 'reviewed', 'reviews'], 2, 'Have been + V3 forms the perfect passive.'],
+    ['The trial may have _____ earlier than expected.', ['began', 'begin', 'begun', 'beginning'], 2, 'May have + V3: begin, began, begun.'],
+    ['Having _____ the assignment, she submitted it.', ['complete', 'completing', 'completed', 'completion'], 2, 'Having + V3 indicates earlier completion.']
+  ],
+  [
+    ['The results are consistent _____ earlier findings.', ['to', 'for', 'with', 'of'], 2, 'Consistent with is the standard fixed expression.'],
+    ['The study focuses _____ the causes of pollution.', ['in', 'on', 'at', 'by'], 1, 'Focus on + noun/topic.'],
+    ['She is committed to _____ English daily.', ['practise', 'practising', 'practised', 'practises'], 1, 'Committed to + V-ing (to is a preposition here).'],
+    ['The decline resulted _____ severe drought.', ['in', 'from', 'of', 'with'], 1, 'Result from introduces the cause.'],
+    ['Heavy rainfall resulted _____ flooding.', ['from', 'at', 'in', 'for'], 2, 'Result in introduces the outcome.'],
+    ['The study succeeded _____ identifying the issue.', ['to', 'in', 'of', 'from'], 1, 'Succeed in + V-ing.'],
+    ['The disease is associated _____ poor nutrition.', ['at', 'with', 'on', 'to'], 1, 'Associated with is the fixed collocation.'],
+    ['Researchers attribute the change _____ warming temperatures.', ['from', 'for', 'to', 'with'], 2, 'Attribute something to its cause.']
+  ],
+  [
+    ['The _____ of the new approach is still uncertain.', ['effective', 'effectiveness', 'effectively', 'affect'], 1, 'The effectiveness of requires a noun.'],
+    ['The findings were _____ different from earlier predictions.', ['significance', 'significant', 'significantly', 'signify'], 2, 'An adverb (significantly) modifies the adjective different.'],
+    ['The treatment is highly _____ .', ['effectiveness', 'effect', 'effective', 'effectively'], 2, 'Highly modifies the adjective effective.'],
+    ['The experiment improved operating _____ .', ['efficient', 'efficiency', 'efficiently', 'effect'], 1, 'Operating efficiency is a noun phrase.'],
+    ['The new process is more _____ to operate.', ['economic', 'economical', 'economy', 'economically'], 1, 'Economical means cost-saving or inexpensive to run.'],
+    ['The company showed a _____ improvement.', ['considerate', 'considerable', 'considerably', 'consideration'], 1, 'Considerable means substantial; considerate describes people.'],
+    ['The findings offer greater _____ into memory.', ['insightful', 'insights', 'insightfully', 'insight'], 1, 'Offer insights into is a natural collocation.'],
+    ['Research may _____ public policy.', ['influence', 'influential', 'influencing', 'influenceable'], 0, 'May + base verb V1; influence works as a verb here.']
+  ],
+  [
+    ['The number of participants _____ increased.', ['have', 'has', 'are', 'having'], 1, 'The number of... takes a singular verb (has).'],
+    ['A number of participants _____ completed the study.', ['has', 'is', 'have', 'having'], 2, 'A number of means several; plural agreement (have).'],
+    ['The quality of the materials _____ improving.', ['are', 'have', 'is', 'were'], 2, 'Quality is the singular head noun.'],
+    ['The programme aims to reduce costs and _____ reliability.', ['improving', 'improve', 'improved', 'improvement'], 1, 'Parallel base verbs after to: reduce and improve.'],
+    ['They asked why the process _____ .', ['fail', 'failed', 'did fail?', 'failing'], 1, 'Indirect questions use normal statement order (failed).'],
+    ['Each of the researchers _____ a different method.', ['have', 'has', 'having', 'are'], 1, 'Each takes a singular verb (has).'],
+    ['The researchers who _____ the survey are experienced.', ['conduct', 'conducts', 'conducting', 'has conducted'], 0, 'Who refers to plural researchers -> conduct.'],
+    ['The equipment, together with its accessories, _____ expensive.', ['are', 'have', 'is', 'were'], 2, 'Equipment is the uncountable singular head noun.']
+  ],
+  [
+    ['The survey helped _____ awareness about safety.', ['rise', 'raise', 'arise', 'raised'], 1, 'Raise awareness is the fixed collocation.'],
+    ['The findings shed _____ on the causes.', ['insights', 'light', 'awareness', 'vision'], 1, 'Shed light on means help explain.'],
+    ['The research may _____ valuable results.', ['yield', 'undergo', 'exert', 'pose'], 0, 'Yield results means produce or generate results.'],
+    ['The government must _____ the gap in access.', ['construct', 'bridge', 'perform', 'draw'], 1, 'Bridge the gap means reduce a divide.'],
+    ['The team _____ a conclusion after analysing data.', ['performed', 'drew', 'conducted', 'exerted'], 1, 'Draw a conclusion; past tense is drew.'],
+    ['The discovery has major _____ for healthcare.', ['implementations', 'implications', 'implicating', 'implemented'], 1, 'Implications for means possible consequences or impacts.'],
+    ['The new policy could _____ the risks.', ['attain', 'mitigate', 'retain', 'constitute'], 1, 'Mitigate risks means reduce severity or harm.'],
+    ['The author _____ into the nature of consciousness.', ['jumps', 'delves', 'draws', 'yields'], 1, 'Delve into means investigate deeply.']
+  ],
+  [
+    ['The system was costly. _____, it was widely adopted.', ['Consequently', 'Nevertheless', 'Similarly', 'Furthermore'], 1, 'Nevertheless = despite that (contrast).'],
+    ['The experiment failed. _____, the team repeated it.', ['Therefore', 'However', 'Whereas', 'Nevertheless'], 0, 'Repeating was a response/consequence; therefore fits.'],
+    ['_____ the difficulties, the project succeeded.', ['Although', 'Despite', 'Because', 'Therefore'], 1, 'Despite + noun phrase (the difficulties).'],
+    ['Demand increased; _____, prices rose.', ['consequently', 'conversely', 'nevertheless', 'otherwise'], 0, 'Cause and effect -> consequently.'],
+    ['The system reduces waste, _____ lowering costs.', ['thereby', 'whereas', 'although', 'otherwise'], 0, 'Thereby + V-ing shows resulting action.'],
+    ['The study succeeded, _____ with some limitations.', ['therefore', 'albeit', 'conversely', 'similarly'], 1, 'Albeit means although/even if and introduces a limitation.'],
+    ['Some regions grew, _____ others declined.', ['whereas', 'thereby', 'consequently', 'moreover'], 0, 'Whereas contrasts two clauses.'],
+    ['The results were inconclusive. _____, they were useful.', ['Consequently', 'Nonetheless', 'Similarly', 'Hence'], 1, 'Nonetheless introduces an unexpected positive point.']
+  ],
+  [
+    ['Scientists have _____ multiple investigations.', ['conduct', 'conducted', 'conducting', 'conduction'], 1, 'Have + V3 and conduct investigations.'],
+    ['Their findings provide valuable _____ into human memory.', ['insightful', 'insights', 'implications', 'arguments'], 1, 'Provide insights into is a fixed collocation.'],
+    ['These policies may contribute to _____ emissions.', ['reduce', 'reduced', 'reducing', 'reduction'], 2, 'Contribute to + V-ing (reducing).'],
+    ['The number of applications _____ increased sharply.', ['have', 'has', 'are', 'having'], 1, 'The number is singular -> has.'],
+    ['_____ growing awareness, harmful practices continue.', ['Although', 'Despite', 'Therefore', 'Because'], 1, 'Despite + noun phrase expresses concession.'],
+    ['The investigation aims to _____ public confidence.', ['strengthen', 'strengthened', 'strengthening', 'strength'], 0, 'Aim to + V1 (strengthen).'],
+    ['The data have been _____ independently.', ['verify', 'verifying', 'verified', 'verification'], 2, 'Have been + V3 passive (verified).'],
+    ['The system became more _____ over time.', ['reliably', 'reliability', 'reliable', 'rely'], 2, 'Become + adjective describes the subject (reliable).']
+  ]
+];
+
+const PASSAGES = [
+  {
+    title: 'The science of learning',
+    chunks: ['Regular revision helps students ', ' information for longer periods. Scientists have ', ' evidence that sleep strengthens memory. These findings provide valuable ', ' into learning. However, students should avoid ', ' revision until the last moment.'],
+    bank: ['retain', 'retaining', 'collected', 'collect', 'insights', 'implications', 'delaying', 'delayed'],
+    answer: ['retain', 'collected', 'insights', 'delaying'],
+    explain: ['Help + object + V1 fits naturally here: retain information.', 'Have + V3: collected.', 'Provide insights into is a fixed collocation.', 'Avoid + V-ing: delaying.']
+  },
+  {
+    title: 'Environmental research',
+    chunks: ['Rising temperatures have been ', ' with changes in rainfall. These changes may result ', ' more frequent droughts. Governments remain committed to ', ' environmental risks. ', ' the challenges, many communities are adapting.'],
+    bank: ['associated', 'associating', 'in', 'from', 'mitigating', 'mitigate', 'Despite', 'Although'],
+    answer: ['associated', 'in', 'mitigating', 'Despite'],
+    explain: ['Have been associated with is a perfect passive.', 'Result in introduces an outcome.', 'Committed to + V-ing.', 'Despite + noun phrase.']
+  },
+  {
+    title: 'Evidence and innovation',
+    chunks: ['Innovation has important ', ' for future employment. A new technology is currently being ', ' in research laboratories. Its commercial ', ' remains uncertain. The experiments could eventually ', ' promising results.'],
+    bank: ['implications', 'implementations', 'tested', 'testing', 'viability', 'viable', 'yield', 'yielded'],
+    answer: ['implications', 'tested', 'viability', 'yield'],
+    explain: ['Implications for = possible consequences.', 'Being + V3 = passive action in progress.', 'Commercial viability requires a noun.', 'Could + V1: yield results.']
+  },
+  {
+    title: 'Cities and infrastructure',
+    chunks: ['A number of cities ', ' introduced electric buses. The policies are intended to ', ' emissions and improve air quality. The projects are expensive; ', ' , they may save money over time. Their outcomes depend ', ' public participation.'],
+    bank: ['have', 'has', 'reduce', 'reducing', 'nevertheless', 'consequently', 'on', 'in'],
+    answer: ['have', 'reduce', 'nevertheless', 'on'],
+    explain: ['A number of takes plural have.', 'Intended to + V1: reduce.', 'Nevertheless introduces contrast.', 'Depend on is the fixed phrase.']
+  },
+  {
+    title: 'Memory and evidence',
+    chunks: ['The experiment was conducted to ', ' how children acquire language. Researchers have ', ' several developmental differences. They noted that social interaction can ', ' an important role. Their conclusions should be ', ' with care.'],
+    bank: ['investigate', 'investigating', 'identified', 'identification', 'play', 'played', 'interpreted', 'interpreting'],
+    answer: ['investigate', 'identified', 'play', 'interpreted'],
+    explain: ['To + V1 after conducted to express purpose.', 'Have + V3: identified.', 'Can + V1 and play a role.', 'Should be + V3: interpreted.']
+  }
+];
+
+const ADVANCED_QUIZ = [[[["The results have been _____ by an independent laboratory.", ["verify", "verifying", "verified", "verification"], 2, "Have been + V3 forms the present perfect passive."], ["Having _____ the protocol, the team began testing.", ["revised", "revise", "revising", "revision"], 0, "Having + V3 marks a prior completed action."], ["The survey ought to _____ before publication.", ["reviewed", "review", "be reviewed", "reviewing"], 2, "Ought to be + V3 forms a modal passive."]], [["The outcome is attributable _____ multiple factors.", ["with", "to", "for", "from"], 1, "Attributable to is a standard academic preposition partnership."], ["The policy aims _____ reducing emissions.", ["in", "by", "at", "for"], 2, "Aim at + V-ing; aim to + base verb."], ["Their conclusions were based _____ repeated trials.", ["of", "on", "in", "at"], 1, "Based on + noun or evidence."]], [["The data offered a more _____ explanation.", ["coherence", "coherently", "coherent", "cohere"], 2, "More + adjective + noun: coherent explanation."], ["The decision was made _____ after reviewing evidence.", ["deliberate", "deliberation", "deliberately", "deliberating"], 2, "Adverb deliberately modifies was made."], ["The proposal gained _____ among researchers.", ["accept", "acceptance", "acceptable", "acceptably"], 1, "Gained + noun: acceptance."]], [["Neither of the methods _____ fully reliable.", ["are", "have", "is", "were"], 2, "Neither of + plural noun takes singular agreement in formal English."], ["The project seeks to analyse and _____ the results.", ["interpreting", "interpretation", "interpreted", "interpret"], 3, "Infinitive to governs parallel base verbs analyse and interpret."], ["The team wondered whether the instrument _____ accurate.", ["was", "did was", "was it", "be"], 0, "Indirect questions take statement order."]], [["The new treatment may _____ a challenge to existing methods.", ["cause", "pose", "make", "perform"], 1, "Pose a challenge is a natural collocation."], ["The report attempts to _____ the gap between theory and practice.", ["bridge", "crossing", "fill out", "conduct"], 0, "Bridge the gap is an established academic phrase."], ["The policy could _____ confidence in public institutions.", ["reinforced", "reinforce", "reinforcement", "reinforcing"], 1, "Could + base verb; reinforce confidence."]], [["The sample was small; _____, it provided useful observations.", ["therefore", "nevertheless", "moreover", "similarly"], 1, "Nevertheless marks unexpected contrast."], ["_____ completing the pilot, the researchers expanded the sample.", ["Despite", "After", "However", "Although"], 1, "After + V-ing expresses sequence."], ["The team adjusted the sensor, _____ improving accuracy.", ["however", "although", "thereby", "whereas"], 2, "Thereby + V-ing expresses the effect."]], [["The researchers reached conclusions _____ the evidence.", ["based on", "as to", "devoid", "subject"], 0, "Conclusions based on evidence uses participial description."], ["A number of trials _____ reported similar results.", ["has", "have", "is", "was"], 1, "A number of means several; plural have."], ["The new process was _____ to reduce waste.", ["designed", "design", "designing", "designs"], 0, "Was designed to + V1 expresses intended function."]]], [[["The equipment, having been _____, was returned to service.", ["calibrating", "calibration", "calibrated", "calibrate"], 2, "Having been + V3 marks a completed prior passive action."], ["Little _____ about the long-term side effects.", ["has known", "is known", "knows", "was knowing"], 1, "Impersonal passive is known expresses limited knowledge."], ["The researchers may have _____ the original sample size.", ["underestimate", "underestimating", "underestimated", "underestimation"], 2, "May have + V3 denotes uncertain prior event."]], [["The findings are consistent _____ those of earlier studies.", ["to", "for", "with", "on"], 2, "Consistent with is fixed."], ["Researchers succeeded _____ isolating the variable.", ["at", "in", "on", "to"], 1, "Succeed in + V-ing."], ["The scheme was introduced _____ response to public demand.", ["at", "by", "in", "of"], 2, "In response to is fixed phrase."]], [["The intervention was _____ successful than anticipated.", ["significance", "significant", "more significantly", "more"], 3, "More successful is comparative adjective phrase."], ["The apparent _____ of the design proved misleading.", ["viable", "viably", "viability", "viabilities"], 2, "The + adjective + noun + of: viability."], ["The results were interpreted with considerable _____.", ["cautious", "caution", "cautiously", "cautioned"], 1, "With + noun: caution."]], [["Not only the researchers but also the supervisor _____ responsible.", ["are", "is", "have", "were"], 1, "Verb agrees with nearer singular subject supervisor."], ["The investigators asked how the device _____ under load.", ["behaves", "does behave?", "behaving", "behave it"], 0, "Indirect question uses subject before verb."], ["Each sample, including the controls, _____ analysed separately.", ["were", "have", "was", "are"], 2, "Each sample is the singular head."]], [["Independent experts _____ the preliminary findings.", ["corroborated", "corroboration", "corroborative", "corroborate to"], 0, "Corroborate findings means confirm using independent evidence."], ["The study will _____ light on an unresolved question.", ["casted", "shed", "perform", "make"], 1, "Shed light on = help clarify."], ["The evidence may _____ a closer examination.", ["warrant", "warranting", "warranted", "warranty"], 0, "Warrant examination means justify examination."]], [["The scheme is innovative; _____, its costs remain high.", ["consequently", "however", "furthermore", "thereby"], 1, "However marks contrast."], ["_____ the data were limited, the trend was clear.", ["Despite", "Although", "Therefore", "Nevertheless"], 1, "Although + clause; despite + noun/-ing."], ["Demand fell, _____ forcing managers to revise forecasts.", ["whereas", "thereby", "despite", "unless"], 1, "Thereby + V-ing expresses resulting consequence."]], [["The results were consistent _____ previous reports.", ["from", "with", "to", "on"], 1, "Consistent with."], ["The panel recommended _____ the process before rollout.", ["review", "to review", "reviewing", "reviewed"], 2, "Recommend + V-ing in this structure."], ["The new evidence offers substantial _____ into the causes.", ["insight", "insights", "insightfully", "insightful"], 1, "Offers insights into is a natural academic collocation."]]], [[["Had the survey been _____ earlier, bias could have been reduced.", ["conducting", "conduct", "conducted", "conduction"], 2, "Inverted third conditional: Had + subject + been + V3."], ["The method is believed _____ reliable under extreme conditions.", ["being", "to be", "be", "been"], 1, "Passive reporting verb is believed to be."], ["Only after the review _____ the team revise the protocol.", ["did", "does", "had", "was"], 0, "Negative/restrictive fronting triggers subject–auxiliary inversion."]], [["The outcome is contingent _____ adequate funding.", ["to", "on", "from", "for"], 1, "Contingent on = depending on."], ["The evidence lends support _____ the original hypothesis.", ["with", "for", "to", "on"], 2, "Lend support to + noun."], ["Their claim is subject _____ independent verification.", ["from", "of", "with", "to"], 3, "Subject to + noun."]], [["The report lacked _____ justification for its predictions.", ["empirically", "empirical", "empiricism", "empiric"], 1, "Empirical is adjective before justification."], ["The team adopted a _____ approach pending further evidence.", ["tentatively", "tentativeness", "tentative", "tentation"], 2, "Tentative describes a provisional approach."], ["The criteria were unusually _____.", ["stringency", "stringently", "stringent", "stringencies"], 2, "Linking were + adjective stringent."]], [["Rarely _____ such a comprehensive study been published.", ["had", "have", "has", "did"], 2, "Rarely fronted causes inversion: has such a study been published."], ["The equipment as well as the instruments _____ inspected.", ["were", "have", "was", "are"], 2, "Main head equipment singular; as well as does not change agreement."], ["The group asked why the assumptions _____ been revised.", ["had", "did", "have they", "were"], 0, "Embedded clause uses statement order: assumptions had been revised."]], [["The results _____ the need for additional research.", ["underscore", "undermine to", "underline of", "implies"], 0, "Underscore the need is standard academic usage."], ["Several factors _____ a threat to reliability.", ["pose", "make", "conduct", "have posed of"], 0, "Pose a threat to is fixed."], ["The authors were unable to _____ the competing explanations.", ["reconcile", "reconciliation", "reconciled", "reconciling"], 0, "To + V1; reconcile differences or explanations."]], [["The outcome was promising, _____ preliminary.", ["albeit", "despite", "although of", "however to"], 0, "Albeit + adjective = although it was."], ["_____ the initial concerns, researchers proceeded.", ["Although", "Despite", "Whereas", "Therefore"], 1, "Despite + noun phrase."], ["The equipment improved accuracy, _____ not without added expense.", ["however", "albeit", "consequently", "therefore"], 1, "Albeit + negative phrase introduces qualification."]], [["The evidence was insufficient to _____ the causal claim.", ["substantiate", "substantiation", "substantial", "substantially"], 0, "To + V1 substantiate a claim."], ["The approach was considered _____ feasible.", ["operational", "operationally", "operation", "operate"], 1, "Adverb operationally modifies adjective feasible."], ["The results must be _____ with those of independent labs.", ["reconciling", "reconcile", "reconciled", "reconciliation"], 2, "Must be + V3 passive."]]], [[["No sooner _____ the protocol been approved than new evidence emerged.", ["had", "has", "did", "was"], 0, "No sooner + past perfect inversion + than."], ["_____ to have been overlooked, the variable was examined again.", ["Believed", "Believing", "Believe", "Was believe"], 0, "Believed to have been + V3 is reduced passive description."], ["Had the readings _____ independently, the error might have been detected.", ["verify", "verified", "been verified", "verifying"], 2, "Third conditional passive: had + subject + been + V3."]], [["The estimate falls short _____ the minimum requirement.", ["of", "to", "for", "from"], 0, "Fall short of = fail to reach."], ["These assumptions are at odds _____ empirical evidence.", ["to", "with", "for", "on"], 1, "At odds with means inconsistent with."], ["The observation is indicative _____ wider systemic problems.", ["from", "about", "of", "to"], 2, "Indicative of = suggesting or showing."]], [["The evidence was _____ ambiguous to support a definitive verdict.", ["sufficient", "too", "much", "more"], 1, "Too + adjective + to V1: too ambiguous to support."], ["The findings were _____ corroborated by independent tests.", ["empirical", "empirically", "empiricism", "empiric"], 1, "Adverb modifies passive verb corroborated."], ["The proposed mechanism appears _____.", ["plausibility", "plausibly", "plausible", "plausibleness"], 2, "Linking appears + adjective."]], [["Neither the results nor the underlying theory _____ been verified.", ["have", "has", "were", "are"], 1, "Nearer singular noun theory controls has."], ["Only when the samples were retested _____ the discrepancy emerge.", ["did", "does", "has", "was"], 0, "Only when + clause causes inversion in main clause."], ["The authors questioned why such findings _____ previously been overlooked.", ["had", "did", "has it", "were"], 0, "Indirect question with past perfect: findings had been overlooked."]], [["Longitudinal studies can _____ light on cumulative effects.", ["shed", "casted", "perform", "pose"], 0, "Shed light on = clarify."], ["The discrepant measurements _____ close scrutiny.", ["warrant", "warranty", "warranted to", "warranting of"], 0, "Warrant scrutiny is fixed."], ["The authors sought to _____ the apparent contradiction.", ["reconcile", "reconciliation", "reconciled", "reconciling"], 0, "Seek to + V1; reconcile contradiction."]], [["The method was effective; _____, it proved impractical at scale.", ["nevertheless", "therefore", "moreover", "likewise"], 0, "Nevertheless contrasts effectiveness with impracticality."], ["The estimate is useful _____ it can be independently replicated.", ["insofar as", "however", "whereas of", "despite of"], 0, "Insofar as = to the extent that."], ["The outcomes were favourable, _____ subject to further review.", ["albeit", "therefore", "despite", "whereas"], 0, "Albeit introduces a limitation."]], [["The data, while _____, do not establish causality.", ["corroborate", "corroborative", "corroboration", "corroboratedly"], 1, "While + adjective corroborative; the evidence supports but does not prove causation."], ["The theoretical framework _____ from the established model in two respects.", ["deviates", "deviant", "deviation", "deviating to"], 0, "Singular subject framework + present verb deviates from."], ["The pilot findings should not be _____ to the entire population.", ["generalise", "generalised", "generalising", "generalisation"], 1, "Should not be + V3 passive."]]]];
+
+// --- App Navigation & State ---
+let state = {
+  page: 'home',
+  cycle: 1,
+  day: 0,
+  quiz: {},
+  quizChecked: false,
+  passage: {},
+  passageChecked: false,
+  blank: 0,
+  flash: {},
+  filter: 'All',
+  search: '',
+  studyTab: 'learn',
+  quizReveal: {}, quizExplain: {}, missedOnly: false,
+  passageReveal: {}, passageExplain: {}
+};
+
+const storeKey = 'pte_pocket_v5';
+let saved = { scores: {}, last: { cycle: 1, day: 0 }, streak: 0 };
+try { saved = { ...saved, ...JSON.parse(localStorage.getItem(storeKey) || '{}') }; } catch (e) {}
+function persist() { try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch (e) {} if (typeof cloudQueue === 'function') for (const [k,v] of Object.entries(saved.scores||{})) cloudQueue('score',k,v); }
+function key() { return `c${state.cycle}d${state.day}`; }
+
+function toast(t) {
+  const e = document.getElementById('toast');
+  if (!e) return;
+  e.textContent = t;
+  e.classList.remove('hidden');
+  clearTimeout(toast.tm);
+  toast.tm = setTimeout(() => e.classList.add('hidden'), 3000);
+}
+
+function navigate(page, opt = {}) {
+  state.page = page;
+  Object.assign(state, opt);
+  state.quiz = {};
+  state.quizChecked = false;
+  state.passage = {};
+  state.passageChecked = false;
+  state.blank = 0;
+  state.flash = {};
+  state.studyTab = 'learn';
+  state.quizReveal = {}; state.quizExplain = {}; state.missedOnly = false;
+  state.passageReveal = {}; state.passageExplain = {};
+  window.scrollTo(0, 0);
+  render();
+}
+
+const navItems = [
+  ['sync', '☁️', 'Cloud Sync'],
+  ['home', '⌂', 'Dashboard'],
+  ['cycles', '📚', 'Study Cycles'],
+  ['collocations', '🔗', 'Collocations'],
+  ['words', '🔠', 'Word Explorer'],
+  ['practice', '🎯', 'Quick Practice'],
+  ['images', '🖼️', 'Image Questions'],
+  ['progress', '📈', 'My Progress']
+];
+
+function renderNav() {
+  document.getElementById('desktopNav').innerHTML = navItems.map(([id, ic, n]) =>
+    `<button class="nav ${state.page === id ? 'active' : ''}" onclick="navigate('${id}')"><span class="glyph">${ic}</span>${n}</button>`
+  ).join('');
+  const mobile = ['home', 'cycles', 'practice', 'words', 'images'];
+  document.getElementById('mobileNav').innerHTML = navItems.filter(x => mobile.includes(x[0])).map(([id, ic, n]) =>
+    `<button class="${state.page === id ? 'active' : ''}" onclick="navigate('${id}')"><span class="nIcon">${ic}</span>${n === 'Study Cycles' ? 'Cycles' : n === 'Quick Practice' ? 'Practice' : n === 'Image Questions' ? 'Images' : n === 'Word Explorer' ? 'Words' : n}</button>`
+  ).join('');
+}
+
+function stat(n, l, icon) {
+  return `<div class="box stat"><div class="statIcon">${icon}</div><div><strong>${n}</strong><span>${l}</span></div></div>`;
+}
+function completed() { return Object.keys(saved.scores || {}).length; }
+
+function header(title, desc) {
+  return `<div class="top">
+    <span class="eyebrow">PTE ACADEMIC · READING FIB &amp; COLLOCATIONS</span>
+    <div class="topControls">
+      <div class="controlCluster" aria-label="Text zoom controls">
+        <button class="btn sm outline" onclick="adjustZoom(-0.1)" title="Zoom out">A−</button>
+        <span class="zoomReadout" id="desktopZoomLabel">${Math.round(currentZoom * 100)}%</span>
+        <button class="btn sm outline" onclick="adjustZoom(0.1)" title="Zoom in">A+</button>
+        <button class="btn sm soft" onclick="resetZoom()" title="Reset zoom to 100%">100%</button>
+      </div>
+      <button class="btn sm outline" id="desktopThemeBtn" onclick="toggleTheme()" title="Switch Day and Night theme">${currentTheme === 'night' ? '☀️ Day' : '🌙 Night'}</button>
+      <div class="avatar" title="Target Band 79+">79</div>
+    </div>
+  </div>
+  <div class="eyebrow">${esc(title)}</div>
+  <p>${desc}</p>`;
+}
+
+function home() {
+  return `${header('YOUR LEARNING SPACE', 'Learn in focused chapters. Master word partnerships and collocations. Save every word and screenshot with Gemini AI.')}
+<div class="hero">
+  <div>
+    <span class="pill">✨ Teacher-Guided PTE Reading · Day &amp; Night</span>
+    <h1>Make every blank<br>make sense.</h1>
+    <p>Grammar rules, high-value academic collocations, an English + Nepali Word Explorer, and a Gemini-powered screenshot question bank—all saved locally on your device.</p>
+    <div class="toolbar">
+      <button class="btn darkBtn" onclick="navigate('lesson',{cycle:${saved.last?.cycle || 1},day:${saved.last?.day || 0}})">Continue my lesson ↗</button>
+      <button class="btn soft" onclick="navigate('words')">🔠 Word Explorer</button>
+      <button class="btn soft" onclick="navigate('collocations')">🔗 Collocations</button>
+    </div>
+  </div>
+  <div class="heroArt">📖</div>
+</div>
+<div class="grid">
+  ${stat('5', 'Progressive cycles', '📚')}
+  ${stat(completed(), 'Chapters attempted', '✅')}
+  ${stat(allCollocations().length + '+', 'Collocation cards', '🔗')}
+</div>
+<div class="sectionHead"><h2>Choose your cycle</h2><button class="btn sm soft" onclick="navigate('cycles')">All cycles →</button></div>
+${cycleCards()}
+<div class="sectionHead"><h2>Fast study tools</h2></div>
+<div class="grid">
+  ${[
+    ['🔗', 'Academic collocations', 'Flip cards, search word pairs, and attach extra meanings or sentences.', 'collocations'],
+    ['🔠', 'English + Nepali Word Explorer', 'Look up any word with Nepali meaning, word family, grammar rule, and Gemini AI.', 'words'],
+    ['☁️', 'Sync laptop and phone', 'Bring questions, words and scores to all your devices.', 'sync'],['🖼️', 'Gemini screenshot solver', 'Save screenshots offline and analyze blanks, collocations, and distractors with Gemini.', 'images']
+  ].map(x => `<button class="box" style="text-align:left;border:1px solid var(--line)" onclick="navigate('${x[3]}')"><div style="font-size:27px">${x[0]}</div><h3 style="margin-top:11px">${x[1]}</h3><p style="font-size:.82rem">${x[2]}</p></button>`).join('')}
+</div>`;
+}
+
+function cycleCards() {
+  return `<div class="cycleGrid">${CYCLE_NAMES.map((n, i) => {
+    const count = Object.keys(saved.scores).filter(x => x.startsWith(`c${i + 1}d`)).length;
+    return `<button class="cycleCard" onclick="navigate('cycle',{cycle:${i + 1}})"><span class="index">CYCLE ${String(i + 1).padStart(2, '0')}</span><strong>${n}</strong><p>${CYCLE_DESC[i]}</p><div class="bar"><i style="width:${count / 7 * 100}%"></i></div><small class="muted">${count}/7 chapters practised</small></button>`;
+  }).join('')}</div>`;
+}
+
+function cycles() {
+  return `${header('STUDY CYCLES', 'Five levels · seven days each. Focus on one chapter at a time.')}<div class="sectionHead"><h2>Choose a cycle</h2></div>${cycleCards()}`;
+}
+
+function cyclePage() {
+  const i = state.cycle - 1;
+  return `<div class="crumbs"><button onclick="navigate('cycles')">All cycles</button> › Cycle ${state.cycle}</div><span class="pill">Cycle ${state.cycle} / 5</span><h1>${CYCLE_NAMES[i]}</h1><p>${CYCLE_DESC[i]}</p><div class="chapterGrid" style="margin-top:22px">${DAYS.map((d, j) => `<button class="chapter" onclick="navigate('lesson',{cycle:${state.cycle},day:${j}})"><div style="display:flex;justify-content:space-between"><span class="num">DAY ${j + 1} · ${d.icon}</span>${saved.scores[`c${state.cycle}d${j}`] ? '<span class="badgeDone">✓ Practised</span>' : ''}</div><strong>${d.name}</strong><p>${ADVANCED[j][i]}</p><div style="margin-top:12px;color:var(--blue);font-weight:800;font-size:.8rem">Open chapter →</div></button>`).join('')}</div>`;
+}
+
+
+function grammarVisual(day){
+ const views=[
+ '<div class="grammarVisual"><b>Verb timeline</b><div class="grammarFlow"><span>V1 · write</span><span>→</span><span>V2 · wrote</span><span>→</span><span>V3 · written</span></div><p class="small">Active: Researchers <b>test</b> samples. → Passive: Samples <b>are tested</b>.</p></div>',
+ '<div class="grammarVisual"><b>Dependent prepositions</b><div class="grammarFlow"><span>result <b>in</b></span><span>→</span><span>Outcome</span><span style="min-width:18px">|</span><span>result <b>from</b></span><span>←</span><span>Cause</span></div></div>',
+ '<div class="grammarVisual"><b>Word-family map</b><div class="grammarFlow"><span>efficiency (noun)</span><span>→</span><span>efficient (adjective)</span><span>→</span><span>efficiently (adverb)</span></div></div>',
+ '<div class="grammarVisual"><b>Agreement shortcut</b><div class="grammarFlow"><span>The <b>number</b> of applicants</span><span>→</span><span><b>is</b></span><span>|</span><span>A <b>number</b> of applicants</span><span>→</span><span><b>are</b></span></div></div>',
+ '<div class="grammarVisual"><b>Collocation chain</b><div class="grammarFlow"><span>Conduct</span><span>+</span><span>research</span><span>→</span><span>Draw conclusions</span></div></div>',
+ '<div class="grammarVisual"><b>Linking ideas</b><div class="grammarFlow"><span>Reason</span><span>→ therefore →</span><span>Result</span><span>|</span><span>Idea A</span><span>→ however →</span><span>Contrast</span></div></div>',
+ '<div class="grammarVisual"><b>Five-step FIB method</b><div class="grammarFlow"><span>Before/after</span><span>→</span><span>Grammar</span><span>→</span><span>Word partner</span><span>→</span><span>Meaning</span><span>→</span><span>Check</span></div></div>'
+ ];return views[day]||'';
+}
+function renderFact(day) {
+  return FACTS[day].map(f => `<div class="box lessonSection"><h3>${f.head}</h3><table class="ruleTable"><tbody>${f.rows.map(r => `<tr><td style="font-weight:700;width:44%">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table><div class="tip" style="margin-top:15px">💡 ${esc(f.tip)}</div></div>`).join('');
+}
+
+function cycleBonus(c, d) {
+  const texts = [
+    ['Cycle 1 · Start with the signal word before the blank.', 'Cycle 2 · Eliminate grammar traps before checking context.', 'Cycle 3 · Distinguish active from passive and check meaning.', 'Cycle 4 · Look for hidden subjects and reduced clauses.', 'Cycle 5 · Work quickly, and verify why distractors fail.'],
+    ['result in = effect; result from = cause', 'succeed in + V-ing; committed to + V-ing', 'in response to; in accordance with', 'concerned about = worried; concerned with = dealing with', 'with a view to + V-ing; in lieu of = instead of'],
+    ['-tion / -ity often signal a noun', 'economic vs. economical; considerable vs. considerate', 'reliance vs. reliability; resistance vs. resilience', 'complementary vs. complimentary', 'implication vs. implementation; credible vs. credulous'],
+    ['Ignore prepositional phrases between subject and verb.', 'A number of = plural; the number of = singular.', 'Relative pronouns match the noun they refer to.', 'Check head nouns carefully in compound phrases.', 'Keep parallel items in the same grammatical form.'],
+    ['Take into account • surge in demand • draw conclusions', 'Shed light on • pose a threat • bridge the gap', 'Provide insights into • mitigate risks • foster innovation', 'Substantiate a claim • warrant investigation • retain information', 'Exert influence • adhere to standards • bear in mind'],
+    ['However / nevertheless = contrast; therefore = result', 'Despite + noun/-ing; although + clause', 'Thereby + V-ing; subsequently = later', 'Albeit / notwithstanding = concise contrast or concession', 'Read surrounding sentences for logical flow'],
+    ['Grammar first, word partnership second, meaning third.', 'Do not fall for look-alike or sound-alike traps.', 'Re-read the complete sentence with your choice.', 'Save tricky words and screenshots for spaced review.', 'Aim for 7/8+ on quizzes before moving up.']
+  ];
+  return `<div class="hint"><b>🎯 Cycle ${c} focus:</b> ${texts[d][c - 1]}</div>`;
+}
+
+function studyTab(tab) { state.studyTab = tab; render(); window.scrollTo(0, 0); }
+
+function lesson() {
+  const d = state.day, c = state.cycle;
+  const b = DAYS[d];
+  saved.last = { cycle: c, day: d };
+  persist();
+  const tabs = [['learn', '📖 Learn'], ['quiz', '✅ Quiz'], ['passage', '🎯 Drag & Drop']];
+  return `<div class="crumbs"><button onclick="navigate('cycles')">Cycles</button> › <button onclick="navigate('cycle',{cycle:${c}})">Cycle ${c}</button> › Day ${d + 1}</div>
+  <div class="back"><span class="pill">${b.icon} Cycle ${c} · Day ${d + 1}</span><span class="tag">${esc(ADVANCED[d][c - 1])}</span></div>
+  <h1>${b.name}</h1>
+  <p>${b.theme}. Master the rule, complete the quiz, and practise a shared-word-bank passage.</p>
+  <div class="toolbar" style="margin:17px 0 20px;gap:6px">${tabs.map(([id, title]) => `<button class="btn ${state.studyTab === id ? 'primary' : 'outline'}" onclick="studyTab('${id}')">${title}</button>`).join('')}</div>
+  <div class="lessonLayout">
+    <div>
+      ${state.studyTab === 'learn'
+        ? `<div class="lessonLead"><b>Today's learning goal</b><br>${esc(b.tag)}. Apply the same disciplined grammar and collocation checks across all five cycles.</div>${cycleBonus(c, d)}${grammarVisual(d)}${renderFact(d)}<button class="btn primary" style="margin-top:17px" onclick="studyTab('quiz')">I understand — test me →</button>`
+        : state.studyTab === 'quiz'
+          ? `<div class="box" id="quizSection"><div class="sectionHead" style="margin:0 0 12px"><h2>🧪 Check your understanding</h2><span class="pill">${activeQuizQuestions().length} questions</span></div><p class="small">Select an option for each blank. Explanations appear after you check answers.</p>${quizHTML()}</div><button class="btn primary" style="margin-top:17px" onclick="studyTab('passage')">Try a full passage →</button>`
+          : `<div class="box" id="passageSection"><h2>📄 PTE-style Drag &amp; Drop</h2><p>Select a blank, then pick a word from the bank. Extra options are distractors.</p>${passageHTML()}</div><button class="btn outline" style="margin-top:17px" onclick="studyTab('learn')">↻ Review grammar</button>`}
+      <div class="toolbar" style="margin-top:18px">
+        <button class="btn outline" onclick="navigate('cycle',{cycle:${c}})">← Chapters</button>
+        <button class="btn primary" onclick="${d < 6 ? `navigate('lesson',{cycle:${c},day:${d + 1}})` : `navigate('cycle',{cycle:${Math.min(5, c + 1)}})`}">Next chapter →</button>
+      </div>
+    </div>
+    <aside class="box stickyCard">
+      <h3>✨ Study routine</h3>
+      <p class="small">1. Read the rule &amp; word partners.<br>2. Answer 8 targeted questions.<br>3. Complete the shared-bank passage.<br>4. Save unfamiliar words &amp; screenshots.</p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:15px 0">
+      <h3>Your study tools</h3>
+      <button class="btn soft" style="width:100%;margin:4px 0" onclick="navigate('collocations')">🔗 Collocation cards</button>
+      <button class="btn soft" style="width:100%;margin:4px 0" onclick="navigate('words')">🔠 Word Explorer (EN + नेपाली)</button>
+      <button class="btn outline" style="width:100%;margin:4px 0" onclick="navigate('images')">🖼️ Gemini screenshot bank</button>
+    </aside>
+  </div>`;
+}
+
+function activeQuizQuestions() {
+  const original = QUIZ[state.day];
+  if (state.cycle === 1) return original;
+  const bonus = ADVANCED_QUIZ[state.cycle-2]?.[state.day] || [];
+  return [...original.slice(0, 8-bonus.length), ...bonus];
+}
+function quizHTML() {
+  const questions = activeQuizQuestions(), answers=state.quiz, count=Object.keys(answers).length;
+  const score=questions.filter((q,i)=>answers[i]===q[2]).length;
+  const idx = questions.map((q,i)=>i).filter(i=>!state.quizChecked||!state.missedOnly||answers[i]!==questions[i][2]);
+  return `<div class="progress"><i style="width:${count/questions.length*100}%"></i></div>
+  <div class="toolbar" style="justify-content:space-between;margin:12px 0"><span class="tag">Cycle ${state.cycle} · ${state.cycle===1?'Foundation':state.cycle===2?'Intermediate':state.cycle===3?'Advanced':state.cycle===4?'Exam reasoning':'Mastery'}</span>${state.quizChecked?`<label class="small"><input type="checkbox" ${state.missedOnly?'checked':''} onchange="state.missedOnly=this.checked;render()"> Missed Items Only (${questions.length-score})</label>`:''}</div>
+  ${idx.map(i=>{const q=questions[i];return `<div class="question"><div class="qTop"><span class="qNo">${i+1}</span><div style="flex:1"><div class="qSentence">${esc(q[0])}</div><div class="choices">${q[1].map((a,j)=>`<button class="choice ${answers[i]===j?'selected':''} ${state.quizChecked&&state.quizReveal[i]&&j===q[2]?'good':''} ${state.quizChecked&&state.quizReveal[i]&&answers[i]===j&&j!==q[2]?'bad':''}" onclick="chooseQuiz(${i},${j})" ${state.quizChecked?'disabled':''}><span class="letter">${'ABCD'[j]}</span>${esc(a)}</button>`).join('')}</div>
+  ${state.quizChecked?`<div class="toolbar" style="margin-top:10px"><button class="btn sm soft" onclick="revealQuizAnswer(${i})">${state.quizReveal[i]?'✓ Answer shown':'👁 Show answer'}</button><button class="btn sm outline" onclick="explainQuizAnswer(${i})" ${!state.quizReveal[i]?'disabled':''}>📖 Explain</button></div>${state.quizReveal[i]?`<div class="answerDetail"><b>${answers[i]===q[2]?'✓ Correct':'✗ Your answer needs review'} · Answer: ${esc(q[1][q[2]])}</b>${state.quizExplain[i]?`<p style="margin-top:7px">${esc(q[3])}</p>`:''}</div>`:''}`:''}</div></div></div>`}).join('')}
+  ${state.quizChecked&&state.missedOnly&&!idx.length?'<div class="tip">Excellent — no missed questions!</div>':''}
+  <div class="toolbar" style="justify-content:space-between;margin-top:16px"><b>${state.quizChecked?`Score: ${score}/${questions.length}`:`${count}/${questions.length} answered`}</b>${state.quizChecked?`<button class="btn outline" onclick="retryQuiz()">↻ Try again</button>`:`<button class="btn primary" ${count<questions.length?'disabled':''} onclick="checkQuiz()">Check answers</button>`}</div>
+  ${state.quizChecked?'<p class="small">Answers are hidden until you press Show answer. Press Explain for the reasoning.</p>':''}`;
+}
+function revealQuizAnswer(i) {state.quizReveal[i]=true;renderKeep('quizSection');}
+function explainQuizAnswer(i) {if(!state.quizReveal[i])return;state.quizExplain[i]=true;renderKeep('quizSection');}
+function retryQuiz(){state.quiz={};state.quizChecked=false;state.quizReveal={};state.quizExplain={};state.missedOnly=false;renderKeep('quizSection');}
+function chooseQuiz(i, j) { state.quiz[i] = j; state.quizChecked = false; renderKeep('quizSection'); }
+function checkQuiz() {
+  state.quizChecked = true;
+  const questions = activeQuizQuestions();
+  const n = questions.filter((q, i) => state.quiz[i] === q[2]).length;
+  state.quizReveal = {}; state.quizExplain = {}; state.missedOnly = false;
+  saved.scores[key()] = { ...(saved.scores[key()] || {}), quiz: n, updated: new Date().toISOString() };
+  persist();
+  renderKeep('quizSection');
+  toast('Quiz checked: ' + n + '/8');
+}
+
+function currentPassage() { return PASSAGES[(state.day + state.cycle - 1) % PASSAGES.length]; }
+function passageHTML() {
+  const p = currentPassage();
+  const used = Object.values(state.passage);
+  const score = p.answer.filter((w, i) => state.passage[i] === w).length;
+  return `<div class="tag">${esc(p.title)}</div><div class="passage" style="margin-top:13px">${p.chunks.map((ch, i) => esc(ch) + (i < p.answer.length ? `<button class="blank ${state.blank === i ? 'active' : ''}" onclick="selectBlank(${i})">${esc(state.passage[i] || 'Blank ' + (i + 1))}</button>` : '')).join('')}</div><p class="small">Word bank · tap a blank first, then choose a word</p><div class="wordBank">${p.bank.map(w => `<button class="word ${used.includes(w) ? 'used' : ''}" ${used.includes(w) && state.passage[state.blank] !== w ? 'disabled' : ''} onclick="assignWord('${w}')">${esc(w)}</button>`).join('')}</div><div class="toolbar"><button class="btn outline sm" onclick="clearBlank()">Clear selected</button><button class="btn outline sm" onclick="resetPassage()">Reset passage</button><span class="small muted">${used.length}/${p.answer.length} placed</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px"><b>${state.passageChecked ? `Result: ${score}/${p.answer.length}` : 'Ready to check?'}</b><button class="btn primary" ${used.length < p.answer.length ? 'disabled' : ''} onclick="checkPassage()">Check answers</button></div>${state.passageChecked?`<div style="margin-top:13px">${p.answer.map((w,i)=>`<div class="answerDetail"><b>Blank ${i+1}</b><div class="toolbar" style="margin:7px 0"><button class="btn sm soft" onclick="state.passageReveal[${i}]=true;renderKeep('passageSection')">👁 Show answer</button><button class="btn sm outline" ${!state.passageReveal[i]?'disabled':''} onclick="state.passageExplain[${i}]=true;renderKeep('passageSection')">📖 Explain</button></div>${state.passageReveal[i]?`<b>${state.passage[i]===w?'✓':'✗'} ${esc(w)}</b>`:''}${state.passageExplain[i]?`<p>${esc(p.explain[i])}</p>`:''}</div>`).join('')}</div>`:''}`;
+}
+
+function selectBlank(i) { state.blank = i; renderKeep('passageSection'); }
+function assignWord(w) {
+  state.passage[state.blank] = w;
+  state.passageChecked = false;
+  const n = currentPassage().answer.length;
+  const next = Array.from({ length: n }, (_, i) => i).find(i => state.passage[i] == null);
+  if (next !== undefined) state.blank = next;
+  renderKeep('passageSection');
+}
+function clearBlank() { delete state.passage[state.blank]; state.passageChecked = false; renderKeep('passageSection'); }
+function resetPassage() { state.passage = {}; state.passageChecked = false; state.blank = 0; renderKeep('passageSection'); }
+function checkPassage() {
+  state.passageChecked = true;
+  state.passageReveal={};state.passageExplain={};
+  const p = currentPassage(), n = p.answer.filter((w, i) => state.passage[i] === w).length;
+  saved.scores[key()] = { ...(saved.scores[key()] || {}), passage: n, updated: new Date().toISOString() };
+  persist();
+  renderKeep('passageSection');
+  toast('Passage checked: ' + n + '/' + p.answer.length);
+}
+function renderKeep(id) {
+  const scroll = window.scrollY;
+  render();
+  window.scrollTo({ top: scroll, behavior: 'instant' });
+}
+
+// Collocation mini recall: score and review list stay on this device.
+let collocMode='flashcards', recallQuestions=[], recallAnswers={}, recallChecked=false, recallReveal={}, recallExplain={};
+let recallHistory={attempts:0,correct:0,needReview:[]};
+try{recallHistory={...recallHistory,...JSON.parse(localStorage.getItem('pte_recall_v1')||'{}')}}catch(e){}
+function saveRecallHistory(){cloudQueue('recall','history',recallHistory);try{localStorage.setItem('pte_recall_v1',JSON.stringify(recallHistory))}catch(e){toast('Recall history could not be saved')}}
+function startRecallQuiz(){
+ const phrases=allCollocations();if(phrases.length<4)return;
+ const shuffled=[...phrases.keys()].sort(()=>Math.random()-.5);
+ recallQuestions=shuffled.slice(0,10).map(id=>{
+  const wrong=shuffled.filter(x=>x!==id).sort(()=>Math.random()-.5).slice(0,3);
+  const options=[id,...wrong].sort(()=>Math.random()-.5);
+  return {id,options};
+ });
+ recallAnswers={};recallChecked=false;recallReveal={};recallExplain={};collocMode='recall';render();
+}
+function checkRecallQuiz(){
+ if(Object.keys(recallAnswers).length<recallQuestions.length){toast('Choose an answer for every question.');return}
+ recallChecked=true;const total=recallQuestions.filter((q,i)=>recallAnswers[i]===q.id).length;
+ recallHistory.attempts++;recallHistory.correct+=total;
+ saveRecallHistory();render();toast('Recall score '+total+'/'+recallQuestions.length);
+}
+function markRecallForReview(id){const phrase=allCollocations()[id]?.[0];if(!phrase)return;
+ const key=phraseKey(phrase);if(!recallHistory.needReview.includes(key))recallHistory.needReview.push(key);
+ saveRecallHistory();toast('Added to review list: '+phrase);openRecallNote(id);
+}
+function openRecallNote(id){collocMode='flashcards';startCollocationNote(id)}
+function removeRecallReview(id){recallHistory.needReview=recallHistory.needReview.filter(k=>k!==phraseKey(allCollocations()[id]?.[0]));saveRecallHistory();render()}
+function recallQuizHTML(){
+ if(!recallQuestions.length)return `<div class="box"><h2>🎯 Collocation Mini Recall Quiz</h2><p>Test 10 academic collocations. See the answer first, then decide whether to read the explanation. Scores are saved offline.</p><button class="btn primary" onclick="startRecallQuiz()">Start 10-question quiz</button></div>`;
+ const rows=allCollocations(),score=recallQuestions.filter((q,i)=>recallAnswers[i]===q.id).length;
+ return `<div class="box"><div class="toolbar" style="justify-content:space-between"><h2>🎯 Mini Recall Quiz</h2><button class="btn outline sm" onclick="startRecallQuiz()">↻ New 10 questions</button></div>
+ <p class="small">Match the meaning to the natural collocation. No answer is revealed until you request it.</p>
+ ${recallQuestions.map((q,i)=>{const target=rows[q.id];return `<div class="question"><b>${i+1}. Which collocation means:</b><p>${esc(target[1])}</p>
+ <div class="choices">${q.options.map(id=>`<button class="choice ${recallAnswers[i]===id?'selected':''} ${recallChecked&&recallReveal[i]&&id===q.id?'good':''}" onclick="recallAnswers[${i}]=${id};render()" ${recallChecked?'disabled':''}>${esc(rows[id][0])}</button>`).join('')}</div>
+ ${recallChecked?`<div class="toolbar" style="margin-top:10px"><button class="btn sm soft" onclick="recallReveal[${i}]=true;render()">👁 Show answer</button><button class="btn sm outline" ${!recallReveal[i]?'disabled':''} onclick="recallExplain[${i}]=true;render()">📖 Explain</button><button class="btn danger sm" onclick="markRecallForReview(${q.id})">★ Need review</button><button class="btn outline sm" onclick="openRecallNote(${q.id})">＋ Add meaning / sentence</button></div>
+ ${recallReveal[i]?`<div class="answerDetail"><b>${recallAnswers[i]===q.id?'✓ Correct':'✗ Missed'} · ${esc(target[0])}</b>${recallExplain[i]?`<p>${esc(target[1])}<br><b>Example:</b> ${esc(target[2])}</p>`:''}</div>`:''}`:''}</div>`}).join('')}
+ <div class="toolbar" style="justify-content:space-between;margin-top:18px"><b>${recallChecked?'Score: '+score+'/'+recallQuestions.length:Object.keys(recallAnswers).length+'/'+recallQuestions.length+' answered'}</b>${!recallChecked?`<button class="btn primary" onclick="checkRecallQuiz()" ${Object.keys(recallAnswers).length<recallQuestions.length?'disabled':''}>Check score</button>`:`<button class="btn primary" onclick="startRecallQuiz()">Try a new quiz</button>`}</div>
+ </div>`;
+}
+function collocations() {
+  const all = allCollocations();
+  const categories = ['All', ...new Set(all.map(x => x[3]))];
+  const rows = all.map((x, id) => ({ x, id })).filter(({ x }) =>
+    (state.filter === 'All' || x[3] === state.filter) &&
+    [x[0], x[1], x[2], ...(collocNotes[phraseKey(x[0])] || []).flatMap(n => [n.meaning, n.example])]
+      .join(' ').toLowerCase().includes(state.search.toLowerCase())
+  );
+  return `${header('COLLOCATION LIBRARY', 'High-frequency academic and everyday word pairs. Flip cards, test recall, and attach your own meanings.')}
+<div class="box" style="margin-bottom:15px"><div class="toolbar"><button class="btn ${collocMode==='flashcards'?'primary':'outline'}" onclick="collocMode='flashcards';render()">📚 Flashcards</button><button class="btn ${collocMode==='recall'?'primary':'outline'}" onclick="collocMode='recall';render()">🎯 Mini Recall Quiz</button></div><p class="small">${recallHistory.attempts} recall quizzes completed · ${recallHistory.needReview.length} phrases need review.</p>${recallHistory.needReview.length?`<details><summary><b>⭐ Need review (${recallHistory.needReview.length})</b></summary><div class="toolbar" style="margin-top:10px">${recallHistory.needReview.map(k=>{const id=all.findIndex(x=>phraseKey(x[0])===k);if(id<0)return '';return `<button class="btn sm outline" onclick="openRecallNote(${id})">${esc(all[id][0])} ＋ note</button>`}).join('')}</div></details>`:''}</div>
+${collocMode==='recall'?recallQuizHTML():`<div class="box">
+  <div class="toolbar">
+    <input class="search" style="flex:1;min-width:180px" placeholder="Search phrases, meanings or examples..." value="${esc(state.search)}" oninput="setCollocSearch(this.value)">
+    <select class="select" onchange="setCollocFilter(this.value)">${categories.map(c => `<option ${state.filter === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+  </div>
+  <p class="small muted">${rows.length} matching expressions · one card per phrase, with extra notes attached cleanly</p>
+  <div class="flashGrid">${rows.map(({ x, id }) => {
+    const flip = state.flash[id], notes = collocNotes[phraseKey(x[0])] || [];
+    return `<div class="flashWrap">
+      <button class="flash" style="width:100%" onclick="flipCard(${id})">
+        <strong>${esc(flip ? x[1] : x[0])}</strong>
+        <small>${flip ? esc(x[2]) : esc(x[3]) + ' · tap for meaning + example'}</small>
+        ${notes.length ? `<span class="tag">📝 ${notes.length} extra note${notes.length === 1 ? '' : 's'}</span>` : ''}
+      </button>
+      ${flip && notes.length ? `<div class="collocExtra"><b>My extra meanings &amp; sentences</b>${notes.map((n, ni) => `<div class="collocNote">${n.meaning ? `<p><strong>Meaning:</strong> ${esc(n.meaning)}</p>` : ''}${n.example ? `<p><strong>Sentence:</strong> ${esc(n.example)}</p>` : ''}<button class="btn sm danger" onclick="removeCollocationNoteByIndex(${id},${ni})">Remove note</button></div>`).join('')}</div>` : ''}
+      <button class="btn sm outline" style="margin-top:5px;width:100%" onclick="startCollocationNote(${id})">＋ Add meaning / sentence</button>
+      ${id >= COLLOC.length ? `<button class="btn sm danger" style="margin-top:5px;width:100%" onclick="removePersonalCollocation(${id - COLLOC.length})">Remove my phrase</button>` : ''}
+    </div>`;
+  }).join('')}</div>
+  ${rows.length ? '' : '<div class="empty">No matching phrases. Try another keyword.</div>'}
+</div>`}
+<div class="box" id="collocForm" style="margin-top:18px;scroll-margin-top:90px">
+  <h2>✍️ Add a collocation or enrich an existing one</h2>
+  <p class="small">If the phrase already exists, it will <b>not</b> create a duplicate card—your new meaning and/or example sentence attaches to the existing card.</p>
+  <div class="two">
+    <div class="field"><label>Phrase / collocation</label><input id="ownPhrase" value="${esc(collocEditorPhrase)}" oninput="showDuplicateHint()" placeholder="e.g. draw a distinction between"></div>
+    <div class="field"><label>Meaning / extra sense</label><textarea id="ownMeaning" rows="2" placeholder="e.g. explain the difference between two concepts"></textarea></div>
+  </div>
+  <p id="collocDuplicateHint" class="hint" style="margin-top:10px">${collocEditorPhrase ? 'This phrase is already in your library. Add a meaning or sentence to its existing card.' : 'New phrase: add a meaning and example to make a new card.'}</p>
+  <div class="field" style="margin-top:12px"><label>Example sentence (optional for existing collocations)</label><textarea id="ownExample" rows="2" placeholder="e.g. The report draws a distinction between correlation and causation."></textarea></div>
+  <div class="field" style="margin-top:12px"><label>Category (new cards only)</label><input id="ownCategory" value="My collocations" placeholder="My collocations"></div>
+  <div class="toolbar" style="margin-top:14px">
+    <button class="btn primary" onclick="addPersonalCollocation()">💾 Save phrase / extra note</button>
+    <button class="btn outline sm" onclick="downloadPersonalCollocations()">⬇ Export mine + notes</button>
+    <label class="btn outline sm" style="cursor:pointer">⬆ Import mine + notes<input type="file" accept=".json,application/json" style="display:none" onchange="importPersonalCollocations(this.files[0])"></label>
+  </div>
+</div>`;
+}
+
+function setCollocSearch(s) {
+  state.search = s;
+  render();
+  const e = document.querySelector('.search');
+  if (e) { e.focus(); e.setSelectionRange(s.length, s.length); }
+}
+function setCollocFilter(s) { state.filter = s; render(); }
+function flipCard(id) { state.flash[id] = !state.flash[id]; renderKeep('colloc'); }
+
+function practice() {
+  return `${header('QUICK PRACTICE', 'Choose a focused skill area for fast, repeatable drills.')}<div class="chapterGrid" style="margin-top:20px">${DAYS.map((d, i) => `<button class="chapter" onclick="navigate('lesson',{cycle:${saved.last?.cycle || 1},day:${i}})"><span class="num">${d.icon} ${esc(d.tag)}</span><strong>${esc(d.name)}</strong><p>${esc(d.theme)}</p></button>`).join('')}</div><div class="hint" style="margin-top:17px">⭐ Pick a topic you missed recently and drill it with full attention on grammar and collocations.</div>`;
+}
+
+function progress() {
+  const entries = Object.entries(saved.scores).sort((a, b) => b[1].updated?.localeCompare(a[1].updated || '') || 0);
+  return `${header('YOUR PROGRESS', 'Your practice scores are saved locally on this device as a personal study log.')}<div class="grid">${stat(completed(), 'Chapters practised', '✅')}${stat(entries.filter(x => x[1].quiz >= 7).length, 'Quizzes ≥7/8', '🏅')}${stat(entries.filter(x => x[1].passage >= 3).length, 'Passages ≥3/4', '📄')}</div><div class="box" style="margin-top:20px"><h2>Recent practice</h2>${entries.length ? `<table class="ruleTable"><thead><tr><th>Chapter</th><th>Quiz</th><th>Passage</th><th></th></tr></thead><tbody>${entries.map(([k, v]) => {
+    const m = k.match(/c(\d+)d(\d+)/), c = +m[1], d = +m[2];
+    return `<tr><td>Cycle ${c} · ${esc(DAYS[d].name)}</td><td>${v.quiz ?? '—'}/8</td><td>${v.passage ?? '—'}/4</td><td><button class="btn sm soft" onclick="navigate('lesson',{cycle:${c},day:${d}})">Open</button></td></tr>`;
+  }).join('')}</tbody></table>` : '<div class="empty">Your completed quizzes will appear here.</div>'}<div class="toolbar" style="margin-top:18px"><button class="btn outline sm" onclick="exportProgress()">⬇ Export progress</button><button class="btn danger sm" onclick="resetProgress()">Reset progress</button></div></div>`;
+}
+
+function exportProgress() { download('pte_progress.json', JSON.stringify(saved, null, 2), 'application/json'); }
+function resetProgress() {
+  if (confirm('Reset all practice scores? Your saved words, collocations, and image questions will stay safe.')) {
+    saved.scores = {};
+    persist();
+    render();
+    toast('Practice scores reset');
+  }
+}
+
+function download(name, content, type) {
+  const u = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement('a');
+  a.href = u;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 1000);
+}
+
+function appConfirm(message, actionLabel = 'Delete') {
+  return new Promise(resolve => {
+    const root = document.getElementById('modalRoot');
+    if (!root) { resolve(false); return; }
+    root.innerHTML = `<div class="modalShade" id="confirmShade"><div class="modal" role="dialog" aria-modal="true" aria-label="Confirm action" style="max-width:430px"><h2>Confirm deletion</h2><p style="margin:14px 0 22px">${esc(message)}</p><div class="toolbar"><button class="btn outline" id="cancelConfirm">Cancel</button><button class="btn danger" id="approveConfirm">${esc(actionLabel)}</button></div></div></div>`;
+    const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); finish(false); } };
+    const finish = ok => { document.removeEventListener('keydown',onKey,true); root.innerHTML = ''; resolve(ok); };
+    document.addEventListener('keydown',onKey,true);
+    document.getElementById('cancelConfirm').addEventListener('click', () => finish(false));
+    document.getElementById('approveConfirm').addEventListener('click', () => finish(true));
+  });
+}
+
+// --- Image Questions Bank + Gemini Vision Analysis ---
+let dbPromise = null, storageFallback = false, sessionQuestions = {};
+function getDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    try {
+      if (!window.indexedDB) throw new Error('IndexedDB unavailable');
+      const r = indexedDB.open('pte-pocket-questions', 1);
+      r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains('items')) r.result.createObjectStore('items', { keyPath: 'id' }); };
+      r.onsuccess = () => resolve(r.result);
+      r.onerror = () => reject(r.error || new Error('IndexedDB error'));
+      r.onblocked = () => reject(new Error('Database blocked'));
+    } catch (e) { reject(e); }
+  });
+  return dbPromise;
+}
+function localQuestionList() { try { return JSON.parse(localStorage.getItem('pte-pocket-image-backup') || '[]'); } catch (e) { return []; } }
+function localQuestionWrite(items) { try { localStorage.setItem('pte-pocket-image-backup', JSON.stringify(items)); return true; } catch (e) { return false; } }
+function deletedQuestionIds() { try { return JSON.parse(localStorage.getItem('pte-pocket-image-deleted') || '[]'); } catch (e) { return []; } }
+function setDeletedQuestionIds(ids) { try { localStorage.setItem('pte-pocket-image-deleted', JSON.stringify([...new Set(ids)])); return true; } catch (e) { return false; } }
+function markQuestionDeleted(id) { const ids = deletedQuestionIds(); if (!ids.includes(id)) ids.push(id); setDeletedQuestionIds(ids); }
+function unmarkQuestionDeleted(id) { setDeletedQuestionIds(deletedQuestionIds().filter(x => x !== id)); }
+
+async function dbAll() {
+  try {
+    const db = await getDB();
+    const arr = await new Promise((ok, bad) => {
+      const r = db.transaction('items', 'readonly').objectStore('items').getAll();
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => bad(r.error);
+    });
+    const deleted = new Set(deletedQuestionIds());
+    return Object.values(Object.assign({}, Object.fromEntries(localQuestionList().map(x => [x.id, x])), sessionQuestions, Object.fromEntries(arr.map(x => [x.id, x]))))
+      .filter(x => !deleted.has(x.id)).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+  } catch (e) {
+    storageFallback = true;
+    const deleted = new Set(deletedQuestionIds());
+    return Object.values(Object.assign({}, Object.fromEntries(localQuestionList().map(x => [x.id, x])), sessionQuestions))
+      .filter(x => !deleted.has(x.id)).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+  }
+}
+
+async function dbPut(obj) {
+  cloudQueue('question',obj.id,obj);
+  sessionQuestions[obj.id] = obj;
+  unmarkQuestionDeleted(obj.id);
+  try {
+    const db = await getDB();
+    await new Promise((ok, bad) => {
+      const t = db.transaction('items', 'readwrite');
+      t.objectStore('items').put(obj);
+      t.oncomplete = () => ok();
+      t.onerror = () => bad(t.error);
+    });
+    return 'indexeddb';
+  } catch (e) {
+    storageFallback = true;
+    const items = localQuestionList().filter(x => x.id !== obj.id);
+    items.push(obj);
+    if (localQuestionWrite(items)) return 'localstorage';
+    throw new Error('Browser storage denied or full. Your screenshot remains visible in this tab.');
+  }
+}
+
+async function dbDelete(id) {
+  cloudQueue('question',id,null,true);
+  markQuestionDeleted(id);
+  let deletedDB = false;
+  try {
+    const db = await getDB();
+    await new Promise((ok, bad) => {
+      const t = db.transaction('items', 'readwrite');
+      t.objectStore('items').delete(id);
+      t.oncomplete = () => ok();
+      t.onerror = () => bad(t.error);
+      t.onabort = () => bad(t.error);
+    });
+    deletedDB = true;
+  } catch (e) {}
+  const items = localQuestionList().filter(x => x.id !== id);
+  const deletedLocal = localQuestionWrite(items);
+  delete sessionQuestions[id];
+  if (!deletedDB && !deletedLocal && storageFallback !== true) {
+    throw new Error('Your browser blocked both storage locations. Export your library first.');
+  }
+}
+
+let imageForm = { id: '', title: '', topic: '', image: '', answer: '', explanation: '', rule: '', notes: '', blanks: [] };
+let imageItems = [], imageQuery = '', currentImage = null, aiBusy = false, analysisError = '';
+
+async function refreshImages() {
+  try { imageItems = await dbAll(); } catch (e) { analysisError = 'Image storage unavailable: ' + e.message; }
+  if (state.page === 'images') render();
+}
+
+function nextAvailableQuestionId() {
+  const used = new Set(imageItems.map(x => x.id));
+  let n = 1;
+  while (used.has('Q' + String(n).padStart(3, '0'))) n++;
+  return 'Q' + String(n).padStart(3, '0');
+}
+function newImageForm() {
+  // Reuse the smallest vacant ID. Existing saved questions never change their IDs.
+  imageForm = { id: nextAvailableQuestionId(), title: '', topic: '', image: '', answer: '', explanation: '', rule: '', notes: '', blanks: [] };
+  return imageForm;
+}
+
+function imageAnswerCards(x) {
+  const entries = Array.isArray(x.blanks) ? x.blanks : [];
+  if (!entries.length) {
+    if (!x.answer) return `<div class="tip">No analysis yet. Save this screenshot offline and analyze it when connected.</div>`;
+    return `<div class="answerCard"><div class="toolbar" style="justify-content:space-between"><span class="tag">Answers</span></div><p style="white-space:pre-wrap"><b>${esc(x.answer)}</b></p>${x.explanation ? `<details class="explainFold"><summary>📘 Explain the answers</summary><div class="explainBody"><p style="white-space:pre-wrap">${esc(x.explanation)}</p></div></details>` : ''}</div>`;
+  }
+  return `<div class="answerGrid">${entries.map((b, i) => `<div class="answerCard">
+    <div class="toolbar" style="justify-content:space-between;gap:10px"><span class="tag">Blank ${i + 1}</span><b style="color:var(--mint);font-size:1.05rem">${esc(b.answer || 'Unclear')}</b></div>
+    ${b.uncertain ? '<span class="tag" style="color:var(--amber)">Uncertain answer — verify screenshot</span>' : ''}
+    <details class="explainFold">
+      <summary>📘 Explain this answer</summary>
+      <div class="explainBody">
+        <p><b>Why correct:</b> ${esc(b.reason || b.context || 'Check the grammatical and semantic context.')}</p>
+        <p><b>Grammar / form:</b> ${esc(b.grammar || 'Check part of speech, tense, or agreement.')}</p>
+        <p><b>Collocation / partner:</b> ${esc(b.collocation || 'Check surrounding word pairs.')}</p>
+        ${b.example ? `<div class="tip"><b>Example:</b> ${esc(b.example)}</div>` : ''}
+        ${b.why_not ? `<p class="small"><b>Why other choices fail:</b> ${esc(b.why_not)}</p>` : ''}
+        ${b.evidence ? `<p class="small"><b>Passage clue:</b> ${esc(b.evidence)}</p>` : ''}
+      </div>
+    </details>
+  </div>`).join('')}</div>`;
+}
+function imageMemoryRule(rule) {
+  return `<details class="explainFold" style="margin-top:14px"><summary>🧠 Explain the memory rule</summary><div class="explainBody"><p>${esc(rule || 'Grammar → Collocation → Meaning.')}</p></div></details>`;
+}
+
+function imagesPage() {
+  if (!imageForm.id) newImageForm();
+  const filtered = imageItems.filter(x => [x.id, x.topic, x.title, x.rule, x.answer].join(' ').toLowerCase().includes(imageQuery.toLowerCase()));
+  return `${header('GEMINI SCREENSHOT SOLVER', 'Upload or paste a PTE Reading screenshot. Save offline anytime, and run instant Gemini AI analysis for blanks, grammar, collocations, and distractors.')}
+<div class="lessonLayout">
+  <div class="stack">
+    <div class="box">
+      <div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">📸 Screenshot → Gemini Answer</h2><span class="tag">${esc(imageForm.id)}</span></div>
+      <p class="small">Save screenshots offline now and analyze with your Gemini API key whenever you are ready. Works for Drag &amp; Drop word banks, Dropdown choices, and mixed FIB questions.</p>
+      <div class="field" style="margin:14px 0">
+        <label for="questionTopic">📝 Topic name (customizable)</label>
+        <input id="questionTopic" type="text" maxlength="120" placeholder="e.g. Innovation, Collocations, Verb Forms" value="${esc(imageForm.topic || '')}" oninput="imageForm.topic=this.value">
+        <p class="small">Search by topic or question ID (Q001, Q002...) later. Your topic label is preserved.</p>
+      </div>
+      <div class="imageArea" id="dropArea" onclick="document.getElementById('fileInput').click()">
+        ${imageForm.image
+          ? `<img src="${imageForm.image}" alt="PTE screenshot"><span class="small muted">Tap to replace image</span>`
+          : '<span style="font-size:42px">📷</span><b>Tap to upload an image</b><span class="small muted">Also supports Ctrl/Cmd+V paste and drag &amp; drop</span>'}
+      </div>
+      <input id="fileInput" type="file" accept="image/*" style="display:none" onchange="uploadImage(this.files[0])">
+      <div class="toolbar" style="justify-content:space-between;margin-top:12px">
+        <span class="tag">Question ${esc(imageForm.id)}${imageForm.topic ? ' · ' + esc(imageForm.topic) : ''}</span>
+        <button class="btn outline sm" onclick="newQuestion()">＋ New screenshot</button>
+      </div>
+      ${aiBusy ? `<div class="hint" role="status" style="margin-top:15px">⏳ Asking ${esc(geminiModel)} to analyze the passage, every blank, collocations, and options…</div>` : ''}
+      ${analysisError ? `<div class="notice" style="margin-top:12px;color:var(--red)" role="alert">${esc(analysisError)}</div>` : ''}
+      <div class="toolbar" style="margin-top:12px">
+        <button class="btn primary" onclick="saveImageQuestion()" ${!imageForm.image ? 'disabled' : ''}>💾 Save screenshot ${esc(imageForm.id)}</button>
+        <button class="btn outline" onclick="runAIAnalysis()" ${!imageForm.image || aiBusy ? 'disabled' : ''}>⚡ Fast Analyze</button>${aiBusy?`<button class="btn danger" onclick="cancelGeminiAnalysis()">✕ Cancel</button>`:''}
+        <button class="btn soft" onclick="clearCurrentImage()" ${!imageForm.image ? 'disabled' : ''}>🧹 Clear editor image</button>
+        ${imageItems.some(x => x.id === imageForm.id) ? `<button class="btn danger" onclick="deleteImageQuestion('${esc(imageForm.id)}')">🗑 Delete ${esc(imageForm.id)}</button>` : ''}
+      </div>
+      ${imageForm.answer ? `<div class="sectionHead"><h2>✅ Answers · Tap Explain for reasons</h2><span class="pill">${esc(imageForm.id)}</span></div>${imageAnswerCards(imageForm)}${imageMemoryRule(imageForm.rule)}<div class="toolbar" style="margin-top:12px"><button class="btn primary" onclick="saveImageQuestion()">💾 Save / update ${esc(imageForm.id)}</button><button class="btn outline" onclick="runAIAnalysis()" ${aiBusy ? 'disabled' : ''}>↻ Fast re-analyse</button></div>` : ''}
+    </div>
+    ${geminiKeyPanelHTML('Enter a Gemini API key for online analysis. Remembering the key is optional and less secure on shared devices.')}
+  </div>
+  <aside class="box stickyCard">
+    <h3>🔎 Saved question bank</h3>
+    <input class="search" id="imageSearch" placeholder="Search Q001, topic, answer..." value="${esc(imageQuery)}" oninput="searchImages(this.value)">
+    <p class="small">Tap any saved question to inspect the screenshot, blanks, collocations, and explanations.</p>
+    <div class="toolbar" style="margin-top:10px">
+      <button class="btn outline sm" onclick="backupImages()">⬇ Backup library</button>
+      <label class="btn soft sm" style="cursor:pointer">⬆ Restore library<input type="file" accept="application/json" style="display:none" onchange="restoreImages(this.files[0])"></label>
+    </div>
+  </aside>
+</div>
+<div class="sectionHead"><h2>Saved questions</h2><span class="pill">${filtered.length} total</span></div>
+<div class="libraryList">${filtered.map(q => `<div class="libraryItem" style="cursor:default">
+  <button style="border:0;background:transparent;padding:0;text-align:left;display:block;width:100%;cursor:pointer;color:inherit" onclick="openImageQuestion('${esc(q.id)}')">
+    ${q.image ? `<img src="${q.image}" alt="${esc(q.title || q.id)}">` : '<div class="statIcon" style="width:100%;height:115px">📄</div>'}
+    <strong>${esc(q.id)} · ${esc(q.topic || q.title || 'Untitled question')}</strong>
+    ${q.topic && q.title ? `<small>${esc(q.title)}</small><br>` : ''}
+    <small>${esc(q.rule || 'Tap to view answers & explanations')}</small>
+  </button>
+  <div class="toolbar" style="justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap">
+    <button class="btn outline sm" onclick="editImageQuestion('${esc(q.id)}')">✏ Edit</button>
+    <button class="btn soft sm" onclick="analyzeSavedQuestion('${esc(q.id)}')">✨ Analyze later</button>
+    <button class="btn danger sm" onclick="deleteImageQuestion('${esc(q.id)}')">🗑 Delete</button>
+  </div>
+</div>`).join('')}</div>
+${filtered.length ? '' : '<div class="empty">No saved screenshot questions yet.</div>'}`;
+}
+
+function searchImages(s) {
+  imageQuery = s;
+  render();
+  const e = document.getElementById('imageSearch');
+  if (e) { e.focus(); e.setSelectionRange(s.length, s.length); }
+}
+
+function newQuestion() { newImageForm(); render(); window.scrollTo(0, 0); }
+
+async function uploadImage(file) {
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { analysisError = 'Please select a PNG, JPEG, or WebP screenshot.'; render(); return; }
+  const previousTopic = imageForm.topic || document.getElementById('questionTopic')?.value || '';
+  if (imageForm.image || imageForm.answer) { newImageForm(); imageForm.topic = previousTopic; }
+  analysisError = '';
+  try {
+    const data = await new Promise((ok, bad) => {
+      const r = new FileReader();
+      r.onload = () => ok(r.result);
+      r.onerror = () => bad(new Error('Could not read the image'));
+      r.readAsDataURL(file);
+    });
+    const im = await new Promise((ok, bad) => {
+      const i = new Image();
+      i.onload = () => ok(i);
+      i.onerror = () => bad(new Error('Could not decode image'));
+      i.src = data;
+    });
+    const max = 1250, scale = Math.min(1, max / Math.max(im.width, im.height));
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(im.width * scale));
+    cv.height = Math.max(1, Math.round(im.height * scale));
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(im, 0, 0, cv.width, cv.height);
+    imageForm.image = cv.toDataURL('image/jpeg', 0.72);
+    imageForm.answer = '';
+    imageForm.explanation = '';
+    imageForm.blanks = [];
+    render();
+    toast('Screenshot loaded — save now or analyze with Gemini.');
+  } catch (e) {
+    analysisError = 'Image loading failed: ' + e.message;
+    render();
+  }
+}
+
+async function saveImageQuestion() {
+  if (!imageForm.image) { analysisError = 'Upload a screenshot before saving.'; render(); return; }
+  const topicEl = document.getElementById('questionTopic');
+  if (topicEl) imageForm.topic = topicEl.value.trim();
+  const id = imageForm.id;
+  if (!/^Q\d{1,6}$/.test(id)) { analysisError = 'Invalid question ID.'; render(); return; }
+  try {
+    const item = { ...imageForm, created: imageForm.created || new Date().toISOString() };
+    const mode = await dbPut(item);
+    imageItems = await dbAll();
+    analysisError = '';
+    render();
+    toast(id + ' saved' + (mode === 'localstorage' ? ' in local storage' : ''));
+  } catch (e) {
+    analysisError = 'Save failed: ' + e.message;
+    render();
+  }
+}
+
+function openImageQuestion(id) {
+  const x = imageItems.find(q => q.id === id);
+  if (!x) return;
+  currentImage = id;
+  document.getElementById('modalRoot').innerHTML = `<div class="modalShade" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">✕</button><span class="pill">${esc(x.id)}</span><h2 style="margin:12px 0">${esc(x.topic || x.title || 'PTE question')}</h2>${x.topic && x.title ? `<p class="small">Topic detected: ${esc(x.title)}</p>` : ''}${x.image ? `<img src="${x.image}" alt="Original screenshot">` : ''}<h3 style="margin-top:20px">✅ Answers · Explain on demand</h3>${imageAnswerCards(x)}${imageMemoryRule(x.rule)}<div class="toolbar" style="margin-top:20px"><button class="btn primary" onclick="editImageQuestion('${esc(id)}')">Reopen / edit</button><button class="btn soft" onclick="analyzeSavedQuestion('${esc(id)}')">✨ Analyze with Gemini</button><button class="btn danger" onclick="deleteImageQuestion('${esc(id)}')">Delete</button></div></div></div>`;
+}
+
+function closeModal() { document.getElementById('modalRoot').innerHTML = ''; currentImage = null; }
+function editImageQuestion(id) { const x = imageItems.find(q => q.id === id); if (!x) return; imageForm = { ...x }; closeModal(); render(); window.scrollTo(0, 0); }
+
+async function clearCurrentImage() {
+  if (!imageForm.image) return;
+  if (!await appConfirm('Remove the current image from the editor?','Remove')) return;
+  imageForm.image = '';
+  imageForm.answer = '';
+  imageForm.explanation = '';
+  imageForm.blanks = [];
+  analysisError = '';
+  render();
+  toast('Current image removed from editor');
+}
+
+async function analyzeSavedQuestion(id) {
+  const x = imageItems.find(q => q.id === id);
+  if (!x) { toast('Saved question not found'); return; }
+  imageForm = { ...x };
+  closeModal();
+  render();
+  window.scrollTo(0, 0);
+  setTimeout(() => runAIAnalysis(), 80);
+}
+
+async function deleteImageQuestion(id) {
+  const x = imageItems.find(q => q.id === id) || (imageForm.id === id ? imageForm : null);
+  if (!x) return;
+  if (!await appConfirm(`Delete ${id} (${x.topic || x.title || 'PTE screenshot'}) permanently?`)) return;
+  try {
+    await dbDelete(id);
+    imageItems = imageItems.filter(q => q.id !== id);
+    if (imageForm.id === id) newImageForm();
+    closeModal();
+    analysisError = '';
+    render();
+    toast('Deleted ' + id);
+    setTimeout(async () => { imageItems = await dbAll(); render(); }, 30);
+  } catch (e) {
+    analysisError = 'Deletion failed: ' + e.message;
+    render();
+  }
+}
+
+async function runAIAnalysis() {
+  if (aiBusy) return;
+  if (!imageForm.image) { toast('Upload a screenshot first'); return; }
+  const k = (document.getElementById('geminiKeyInput')?.value || apiKey || '').trim();
+  if (!k) {
+    analysisError = 'Enter your Gemini API key once in the Gemini API Setup panel to analyze screenshots automatically.';
+    render();
+    return;
+  }
+  saveGeminiKey(k, false);
+  aiBusy = true;
+  geminiCanceled=false;
+  analysisError = '';
+  render();
+  const thisImage = imageForm.image;
+
+  try {
+    await dbPut({ ...imageForm, created: imageForm.created || new Date().toISOString() });
+    const instruction = `You are a meticulous PTE Academic Reading Fill in the Blanks teacher. Examine ONLY the attached screenshot. Identify whether it is Drag & Drop (shared word bank) or Dropdown FIB. List blanks IN ORDER with visible options/bank words. For EVERY blank provide:
+1. Best answer from visible options (or "Unclear" if cropped/unreadable).
+2. Exact grammar form (V1/V2/V3/V-ing, active/passive, noun/adj/adv, agreement, parallelism).
+3. Key collocation or dependent preposition if relevant.
+4. Contextual clue from the passage.
+5. Why plausible distractors fail.
+6. One short NEW example sentence showing the same rule or collocation.
+Return JSON ONLY with this exact shape:
+{"title":"short topic title","rule":"concise combined grammar & collocation rule","blanks":[{"answer":"...","reason":"...","grammar":"...","collocation":"...","context":"...","evidence":"...","why_not":"...","example":"...","uncertain":false}]}`;
+
+    const raw = await callGeminiAPI({ promptText: instruction, imageDataUrl: thisImage, maxOutputTokens: 2600, expectJson: true });
+    const cleanJson = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const obj = JSON.parse(cleanJson);
+    if (!Array.isArray(obj.blanks) || !obj.blanks.length) throw new Error('Gemini did not return blanks for this image.');
+    if(geminiCanceled)return;
+    if (thisImage !== imageForm.image) return;
+
+    imageForm.title = String(obj.title || 'PTE image question').slice(0, 140);
+    if (!imageForm.topic?.trim()) imageForm.topic = imageForm.title;
+    imageForm.blanks = obj.blanks;
+    imageForm.answer = obj.blanks.map((b, i) => `${i + 1}. ${b.answer}`).join('\n');
+    imageForm.explanation = obj.blanks.map((b, i) => `${i + 1}. ${b.grammar || ''} ${b.collocation || ''} ${b.context || ''} ${b.why_not || ''}`).join('\n');
+    imageForm.rule = String(obj.rule || 'Grammar → Collocation → Meaning');
+    imageForm.answeredByModel = geminiLastSuccessModel;
+
+    await dbPut({ ...imageForm, created: new Date().toISOString() });
+    imageItems = await dbAll();
+    toast(imageForm.id + ' analyzed by ' + (geminiLastSuccessModel||'Gemini') + ' and saved');
+  } catch (e) {
+    analysisError = 'Gemini analysis failed: ' + e.message + ' Your screenshot remains saved.';
+  } finally {
+    aiBusy = false;
+    activeGeminiController=null;
+    if (state.page === 'images') render();
+  }
+}
+
+async function backupImages() {
+  const items = await dbAll();
+  download('pte_image_questions_backup.json', JSON.stringify({ version: 1, items }, null, 2), 'application/json');
+  toast('Image library backup downloaded');
+}
+
+async function restoreImages(file) {
+  if (!file) return;
+  try {
+    const obj = JSON.parse(await file.text());
+    if (!Array.isArray(obj.items)) throw new Error('Invalid backup file');
+    for (const it of obj.items) { if (it.id) await dbPut(it); }
+    await refreshImages();
+    toast(obj.items.length + ' image questions restored');
+  } catch (e) {
+    toast('Could not restore backup: ' + e.message);
+  }
+}
+
+// --- Word Explorer (English + Nepali + Word Family + Collocations + Gemini AI + Persistent Save) ---
+const WORD_SEED = [
+  ['analyse', 'verb', 'विश्लेषण गर्नु', 'To examine something methodically and in detail to understand how it works.', 'Researchers analyse test data carefully before drawing conclusions.', 'analysis', 'analytical', 'analytically'],
+  ['analysis', 'noun', 'विश्लेषण', 'A detailed examination of data, evidence, or a system.', 'The analysis confirmed a clear link between the variables.', 'analysis', 'analytical', 'analytically'],
+  ['efficient', 'adjective', 'दक्ष / प्रभावकारी', 'Achieving maximum productivity with minimum wasted effort or resources.', 'Modern turbines are far more efficient than older models.', 'efficiency', 'efficient', 'efficiently'],
+  ['efficiency', 'noun', 'दक्षता / कार्यकुशलता', 'The ratio of useful output to total input or energy.', 'Improving fuel efficiency lowers operating costs.', 'efficiency', 'efficient', 'efficiently'],
+  ['significant', 'adjective', 'महत्त्वपूर्ण / उल्लेखनीय', 'Large enough or important enough to have a clear effect or meaning.', 'There was a significant gain in reading accuracy.', 'significance', 'significant', 'significantly'],
+  ['significantly', 'adverb', 'उल्लेखनीय रूपमा', 'In a noticeable, meaningful, or substantial way.', 'The new process significantly reduced error rates.', 'significance', 'significant', 'significantly'],
+  ['abundant', 'adjective', 'प्रचुर / प्रशस्त', 'Existing or available in large quantities.', 'The valley has abundant water resources.', 'abundance', 'abundant', 'abundantly'],
+  ['abundance', 'noun', 'प्रचुरता / प्रशस्तता', 'A large quantity or plenty of something.', 'An abundance of evidence supports the hypothesis.', 'abundance', 'abundant', 'abundantly'],
+  ['reliable', 'adjective', 'भरपर्दो / विश्वसनीय', 'Consistently good in quality or performance; able to be trusted.', 'Reliable sensors are vital for accurate monitoring.', 'reliability', 'reliable', 'reliably'],
+  ['reliance', 'noun', 'निर्भरता', 'Dependence on or trust in someone or something.', 'Reducing reliance on a single supplier lowers risk.', 'reliance', 'reliant', '—'],
+  ['rely', 'verb', 'भर पर्नु / विश्वास गर्नु', 'To depend on someone or something with trust.', 'Do not rely on guesswork when grammar rules give a clear clue.', 'reliance', 'reliable', 'reliably'],
+  ['contribute', 'verb', 'योगदान दिनु', 'To help cause or bring about a result, or add to a total.', 'Clear notes contribute to better exam recall.', 'contribution', 'contributory', '—'],
+  ['contribution', 'noun', 'योगदान', 'Something given or done to help achieve a result or advance knowledge.', 'Her contribution to the study was widely recognised.', 'contribution', 'contributory', '—'],
+  ['adapt', 'verb', 'अनुकूल बनाउनु / अनुकूल हुनु', 'To adjust to new conditions or change something for a new purpose.', 'Teams must adapt quickly to changing site conditions.', 'adaptation', 'adaptable', 'adaptively'],
+  ['adopt', 'verb', 'अपनाउनु', 'To start using a method, idea, policy, or standard.', 'The organisation adopted a stricter safety checklist.', 'adoption', 'adopted', '—'],
+  ['maintain', 'verb', 'कायम राख्नु / मर्मतसम्भार गर्नु', 'To keep something in good working condition or continue a state.', 'Engineers maintain equipment to prevent unexpected downtime.', 'maintenance', 'maintainable', '—'],
+  ['maintenance', 'noun', 'मर्मतसम्भार', 'Routine inspection, repair, and care that keeps systems running.', 'Preventive maintenance extends equipment lifespan.', 'maintenance', 'maintainable', '—'],
+  ['emerge', 'verb', 'देखा पर्नु / उत्पन्न हुनु', 'To become visible, known, or prominent.', 'Clear patterns emerged after reviewing thirty mock tests.', 'emergence', 'emerging', '—'],
+  ['emergence', 'noun', 'उदय / उत्पत्ति', 'The process of coming into view or becoming important.', 'The emergence of automated tools changed workflows.', 'emergence', 'emerging', '—'],
+  ['disposal', 'noun', 'व्यवस्थापन / निष्कासन', 'The action or process of getting rid of waste or unwanted items.', 'Safe waste disposal protects local ecosystems.', 'disposal', 'disposable', '—'],
+  ['dispose', 'verb', 'व्यवस्थापन गर्नु / हटाउनु', 'To get rid of something (usually used with "of").', 'Dispose of hazardous materials according to guidelines.', 'disposal', 'disposable', '—'],
+  ['influence', 'noun / verb', 'प्रभाव / प्रभाव पार्नु', 'The capacity to affect someone or something; to shape outcomes.', 'Context strongly influences which word fits best.', 'influence', 'influential', '—'],
+  ['substantial', 'adjective', 'उल्लेखनीय / पर्याप्त', 'Of considerable importance, size, or worth.', 'The project required substantial planning and coordination.', 'substance', 'substantial', 'substantially'],
+  ['mitigate', 'verb', 'कम गर्नु / न्यूनीकरण गर्नु', 'To make something harmful, harsh, or severe less intense.', 'Proper grounding helps mitigate electrical hazards.', 'mitigation', 'mitigating', '—'],
+  ['exacerbate', 'verb', 'झन् खराब बनाउनु', 'To make a problem, bad situation, or negative feeling worse.', 'Skipping fundamentals can exacerbate exam stress.', 'exacerbation', 'exacerbating', '—'],
+  ['assess', 'verb', 'मूल्याङ्कन गर्नु', 'To evaluate or estimate the nature, ability, or quality of something.', 'Teachers assess progress through regular diagnostic checks.', 'assessment', 'assessable', '—'],
+  ['assessment', 'noun', 'मूल्याङ्कन', 'The evaluation or estimation of performance or condition.', 'A careful assessment precedes any major change.', 'assessment', 'assessable', '—'],
+  ['coherent', 'adjective', 'सुसंगत / स्पष्ट', 'Logical, consistent, and easy to follow as a whole.', 'A coherent paragraph links every sentence clearly.', 'coherence', 'coherent', 'coherently'],
+  ['consequently', 'adverb', 'फलस्वरूप / त्यसैले', 'As a result of something that happened earlier.', 'Demand rose sharply; consequently, prices climbed.', 'consequence', 'consequent', 'consequently'],
+  ['unprecedented', 'adjective', 'अभूतपूर्व', 'Never done or known before.', 'The dataset offered an unprecedented view of the trend.', 'precedent', 'unprecedented', '—'],
+  ["corroborate", "verb", "पुष्टि गर्नु / समर्थन गर्नु", "To confirm a statement using additional independent evidence.", "Independent studies corroborate the initial findings.", "corroboration", "corroborative", "—"],
+  ["elucidate", "verb", "स्पष्ट पार्नु", "To explain something complicated and make it easier to understand.", "The diagram elucidates the stages of the process.", "elucidation", "elucidative", "—"],
+  ["substantiate", "verb", "प्रमाणद्वारा पुष्टि गर्नु", "To provide evidence supporting a statement or claim.", "Researchers must substantiate their conclusions with data.", "substantiation", "substantiated", "—"],
+  ["scrutinise", "verb", "सूक्ष्म रूपमा जाँच्नु", "To examine something closely and critically.", "The committee will scrutinise the evidence carefully.", "scrutiny", "scrutinised", "—"],
+  ["facilitate", "verb", "सहज बनाउनु", "To make an action or process easier.", "Good diagrams facilitate understanding of difficult concepts.", "facilitation", "facilitative", "—"],
+  ["impede", "verb", "बाधा पुर्‍याउनु", "To slow down or obstruct progress.", "Limited resources may impede scientific research.", "impediment", "impeding", "—"],
+  ["reinforce", "verb", "बलियो बनाउनु / सुदृढ पार्नु", "To strengthen an idea, habit, structure, or effect.", "Daily revision can reinforce long-term memory.", "reinforcement", "reinforcing", "—"],
+  ["undermine", "verb", "कमजोर बनाउनु", "To gradually weaken confidence, authority, or effectiveness.", "Poor sampling can undermine the validity of a study.", "undermining", "undermining", "—"],
+  ["proliferate", "verb", "द्रुत रूपमा फैलिनु", "To increase or spread rapidly in number.", "Online learning platforms have proliferated worldwide.", "proliferation", "proliferative", "—"],
+  ["reconcile", "verb", "मेलमिलाप गराउनु / मिलाउनु", "To resolve differences or make apparently conflicting facts consistent.", "The team tried to reconcile the conflicting measurements.", "reconciliation", "reconcilable", "—"],
+  ["stipulate", "verb", "स्पष्ट सर्त तोक्नु", "To specify something as a required condition.", "The contract stipulates strict safety procedures.", "stipulation", "stipulated", "—"],
+  ["adhere", "verb", "पालना गर्नु", "To follow a rule, principle, or agreement closely.", "Students must adhere to the examination rules.", "adherence", "adherent", "—"],
+  ["conform", "verb", "अनुरूप हुनु / पालना गर्नु", "To comply with expected standards or rules.", "All components must conform to the required specifications.", "conformity", "conforming", "—"],
+  ["deviate", "verb", "विचलित हुनु / फरक पर्नु", "To move away from a standard or expected course.", "Unusual readings may deviate from the average.", "deviation", "deviant", "—"],
+  ["refrain", "verb", "नगर्नु / टाढा रहनु", "To deliberately avoid doing something.", "Participants were asked to refrain from using phones.", "refraining", "—", "—"],
+  ["warrant", "verb / noun", "औचित्य दिनु / अनुमति-पत्र", "To justify a particular action; as a noun, an official authorization.", "The unexpected result warrants further investigation.", "warrant", "warranted", "—"],
+  ["feasible", "adjective", "सम्भव / व्यावहारिक", "Possible and practical to achieve.", "The revised schedule is feasible within the available budget.", "feasibility", "feasible", "feasibly"],
+  ["viable", "adjective", "व्यवहार्य / सम्भाव्य", "Capable of working or succeeding in practice.", "The researchers proposed a viable alternative.", "viability", "viable", "viably"],
+  ["ambiguous", "adjective", "अस्पष्ट / दोहोरो अर्थ लाग्ने", "Having more than one possible interpretation.", "The instructions were ambiguous, so learners asked for clarification.", "ambiguity", "ambiguous", "ambiguously"],
+  ["empirical", "adjective", "अनुभवजन्य / प्रमाणमा आधारित", "Based on observation or experiment rather than theory alone.", "The hypothesis requires empirical evidence.", "empiricism", "empirical", "empirically"],
+  ["prevalent", "adjective", "व्यापक / प्रचलित", "Common or widespread in a particular place or time.", "The practice is prevalent in urban areas.", "prevalence", "prevalent", "prevalently"],
+  ["stringent", "adjective", "कडा / कठोर", "Strict and demanding in requirements.", "The laboratory follows stringent quality standards.", "stringency", "stringent", "stringently"],
+  ["tentative", "adjective", "अस्थायी / निश्चित नभएको", "Not final or fully certain; subject to change.", "The investigators reached a tentative conclusion.", "tentativeness", "tentative", "tentatively"],
+  ["ubiquitous", "adjective", "सर्वव्यापी / जताततै पाइने", "Present or found almost everywhere.", "Smartphones have become ubiquitous in modern society.", "ubiquity", "ubiquitous", "ubiquitously"],
+  ["culminate", "verb", "अन्ततः पुग्नु / समापन हुनु", "To reach a final result after a series of events.", "Years of research culminated in a major discovery.", "culmination", "culminating", "—"]
+];
+
+const wordDataKey = 'pte-pocket-words-v1';
+const wordDeletedKey = 'pte-pocket-deleted-words-v1';
+function deletedWords(){try{return new Set(JSON.parse(localStorage.getItem(wordDeletedKey)||'[]'))}catch(e){return new Set()}}
+function markWordDeleted(w){const d=deletedWords();d.add(wordKey(w));try{localStorage.setItem(wordDeletedKey,JSON.stringify([...d]))}catch(e){}}
+function unmarkWordDeleted(w){const d=deletedWords();d.delete(wordKey(w));try{localStorage.setItem(wordDeletedKey,JSON.stringify([...d]))}catch(e){}}
+let wordSaved = {};
+try { wordSaved = JSON.parse(localStorage.getItem(wordDataKey) || '{}') || {}; } catch (e) {}
+for(const k of deletedWords()) delete wordSaved[k];
+let wordCurrent = '', wordResult = null, wordError = '', wordBusy = false;
+const wordKey = w => String(w || '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+let wordDBPromise = null;
+function getWordDB() {
+  if (wordDBPromise) return wordDBPromise;
+  wordDBPromise = new Promise((resolve, reject) => {
+    try {
+      const req = indexedDB.open('pte-pocket-vocabulary', 1);
+      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('words')) req.result.createObjectStore('words', { keyPath: 'word' }); };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('Vocabulary database error'));
+      req.onblocked = () => reject(new Error('Vocabulary database blocked'));
+    } catch (e) { reject(e); }
+  });
+  return wordDBPromise;
+}
+
+function persistWords() { try { localStorage.setItem(wordDataKey, JSON.stringify(wordSaved)); return true; } catch (e) { return false; } }
+
+async function saveWordPersistently(wordObj) {
+  cloudQueue('word',wordKey(wordObj.word),wordObj);
+  let stored = false;
+  unmarkWordDeleted(wordObj.word);
+  try {
+    const db = await getWordDB();
+    await new Promise((ok, bad) => {
+      const tx = db.transaction('words', 'readwrite');
+      tx.objectStore('words').put(wordObj);
+      tx.oncomplete = ok;
+      tx.onerror = () => bad(tx.error);
+    });
+    stored = true;
+  } catch (e) {}
+  if (persistWords()) stored = true;
+  return stored;
+}
+
+async function deleteWordPersistently(k) {
+  cloudQueue('word',wordKey(k),null,true);
+  markWordDeleted(k);
+  let stored = false;
+  try {
+    const db = await getWordDB();
+    await new Promise((ok, bad) => {
+      const tx = db.transaction('words', 'readwrite');
+      tx.objectStore('words').delete(k);
+      tx.oncomplete = ok;
+      tx.onerror = () => bad(tx.error);
+    });
+    stored = true;
+  } catch (e) {}
+  if (persistWords()) stored = true;
+  return stored;
+}
+
+async function loadSavedWords() {
+  try {
+    const db = await getWordDB();
+    const list = await new Promise((ok, bad) => {
+      const req = db.transaction('words', 'readonly').objectStore('words').getAll();
+      req.onsuccess = () => ok(req.result);
+      req.onerror = () => bad(req.error);
+    });
+    const removed = deletedWords();
+    for (const x of list) { if (x?.word && !removed.has(wordKey(x.word))) wordSaved[wordKey(x.word)] = x; }
+    for(const k of removed) delete wordSaved[k];
+    if (state.page === 'words') render();
+  } catch (e) {}
+}
+
+function seedWord(word) {
+  const a = WORD_SEED.find(x => x[0] === wordKey(word));
+  if (!a) return null;
+  const forms = { noun: a[5], adjective: a[6], adverb: a[7] };
+  if (a[1].includes('verb')) forms.verb = a[0];
+  else forms.verb = WORD_SEED.find(x => x[5] === a[5] && x[1].includes('verb'))?.[0] || '—';
+  const matchedCollocs = allCollocations().filter(c => c[0].toLowerCase().includes(a[0])).slice(0, 4).map(c => `${c[0]} (${c[1]})`);
+  return {
+    word: a[0],
+    part_of_speech: a[1],
+    meaning_nepali: a[2],
+    meaning_english: a[3],
+    examples: [a[4], `Using "${a[0]}" accurately in PTE Reading helps connect grammar with clear meaning.`],
+    forms,
+    grammar: a[1].includes('noun')
+      ? 'Noun: can serve as a subject, direct object, or object of a preposition.'
+      : a[1] === 'adjective'
+        ? 'Adjective: modifies a noun or follows linking verbs (be, become, seem).'
+        : a[1] === 'adverb'
+          ? 'Adverb: modifies a verb, adjective, another adverb, or a whole clause.'
+          : 'Verb: changes form for tense (V1/V2/V3/V-ing) and subject-verb agreement.',
+    collocations: matchedCollocs,
+    source: 'offline'
+  };
+}
+
+function wordExplorer() {
+  const active = wordResult;
+  const savedWords = Object.values(wordSaved).sort((a, b) => a.word.localeCompare(b.word));
+  return `${header('WORD EXPLORER · ENGLISH + नेपाली', 'Look up any word to explore its part of speech, Nepali & English meanings, word family, collocations, and example sentences.')}
+<div class="box">
+  <h2>🔠 Explore any word</h2>
+  <p class="small">Try <b>efficiency</b>, <b>mitigate</b>, <b>coherent</b>, or type <b>any English word</b> and use your saved <b>Gemini API</b> key for instant teacher-style breakdown.</p>
+  <div class="field">
+    <label for="wordEntry">Enter an English word or phrase</label>
+    <input id="wordEntry" value="${esc(wordCurrent)}" placeholder="e.g. mitigate, coherent, substantiation" oninput="wordCurrent=this.value" onkeydown="if(event.key==='Enter')lookupWord()">
+  </div>
+  <div class="toolbar" style="margin-top:12px">
+    <button class="btn primary" onclick="lookupWord()" ${wordBusy ? 'disabled' : ''}>${wordBusy ? '⏳ Exploring with Gemini…' : '🔎 Explore word'}</button>
+    <button class="btn outline" onclick="navigate('collocations')">🔗 Collocation library</button>
+  </div>
+  ${wordError ? `<div class="notice" style="margin-top:14px;color:var(--red)" role="alert">${esc(wordError)}</div>` : ''}
+</div>
+${active ? `<div class="box" style="margin-top:17px">
+  <div class="toolbar" style="justify-content:space-between">
+    <h2 style="margin:0">${esc(active.word)}</h2>
+    <span class="pill">${esc(active.part_of_speech || 'word')}</span>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="tip"><b>🇳🇵 नेपाली अर्थ</b><br>${esc(active.meaning_nepali || '—')}</div>
+    <div class="lessonLead"><b>English meaning</b><br>${esc(active.meaning_english || '—')}</div>
+  </div>
+  <h3 style="margin-top:18px">Word family &amp; forms</h3>
+  <table class="ruleTable"><thead><tr><th>Noun</th><th>Verb</th><th>Adjective</th><th>Adverb</th></tr></thead><tbody><tr>${['noun', 'verb', 'adjective', 'adverb'].map(x => `<td>${esc(active.forms?.[x] || '—')}</td>`).join('')}</tr></tbody></table>
+  <h3 style="margin-top:18px">📘 Grammar rule</h3>
+  <p>${esc(active.grammar || 'Check how this word is used in the sentence.')}</p>
+  <h3 style="margin-top:18px">✍ Example sentences</h3>
+  ${(active.examples || []).map((ex, i) => `<div class="answerDetail"><b>${i + 1}.</b> ${esc(ex)}</div>`).join('')}
+  ${active.collocations?.length ? `<h3 style="margin-top:18px">🔗 Collocations &amp; word partners</h3><div class="toolbar" style="margin-top:8px">${active.collocations.map(c => `<span class="tag">${esc(c)}</span>`).join('')}</div>` : ''}
+  <div class="toolbar" style="margin-top:18px">
+    <button class="btn primary" onclick="saveCurrentWord()">💾 Save word to My Saved Words</button>
+    <button class="btn outline" onclick="wordCurrent='';wordResult=null;wordError='';render()">Clear result</button>
+  </div>
+</div>` : ''}
+${geminiKeyPanelHTML('Set a Gemini key to look up words beyond the built-in offline list. The remember-key setting is optional.')}
+<div class="box" style="margin-top:17px">
+  <div class="toolbar" style="justify-content:space-between">
+    <h2 style="margin:0">📒 My saved words</h2>
+    <span class="pill">${savedWords.length} saved</span>
+  </div>
+  <div class="toolbar" style="margin:12px 0">
+    <button class="btn outline sm" onclick="exportMyWords()">⬇ Export words</button>
+    <label class="btn soft sm" style="cursor:pointer">⬆ Import words<input type="file" accept="application/json,.json" style="display:none" onchange="importMyWords(this.files[0])"></label>
+  </div>
+  <div class="libraryList">${savedWords.map(x => `<div class="libraryItem" style="cursor:default">
+    <strong>${esc(x.word)}</strong>
+    <small>${esc(x.part_of_speech)} · ${esc(x.meaning_nepali)}</small>
+    <div class="toolbar" style="margin-top:12px">
+      <button class="btn outline sm" onclick="showSavedWord('${encodeURIComponent(x.word)}')">Review</button>
+      <button class="btn danger sm" onclick="deleteSavedWord('${encodeURIComponent(x.word)}')">Delete</button>
+    </div>
+  </div>`).join('')}</div>
+  ${!savedWords.length ? '<div class="empty">No saved words yet. Look up a word and tap Save word to My Saved Words.</div>' : ''}
+</div>`;
+}
+
+async function lookupWord() {
+  const input = document.getElementById('wordEntry');
+  if (input) wordCurrent = input.value.trim();
+  const q = wordKey(wordCurrent);
+  if (!q) { wordError = 'Enter a word first.'; render(); return; }
+  wordError = '';
+
+  const cached = wordSaved[q] || seedWord(q);
+  if (cached) {
+    wordResult = cached;
+    render();
+    return;
+  }
+
+  const k = (document.getElementById('geminiKeyInput')?.value || apiKey || '').trim();
+  if (!k) {
+    wordResult = null;
+    wordError = 'This word is not in the offline starter list. Save your Gemini API key once in the panel below to look up any word automatically.';
+    render();
+    return;
+  }
+  saveGeminiKey(k, false);
+  wordBusy = true;
+  render();
+
+  try {
+    const prompt = `You are a helpful English-to-Nepali PTE Academic vocabulary and collocation teacher.
+Analyze the word or phrase ${JSON.stringify(q)} and return JSON ONLY with this exact structure:
+{
+  "word": "${q}",
+  "part_of_speech": "noun | verb | adjective | adverb | phrase",
+  "meaning_nepali": "accurate natural Nepali meaning in Devanagari script",
+  "meaning_english": "clear English definition for PTE learners",
+  "forms": {"noun": "...", "verb": "...", "adjective": "...", "adverb": "..."},
+  "grammar": "concise grammar rule & usage note",
+  "examples": ["example sentence 1", "example sentence 2", "example sentence 3"],
+  "collocations": ["collocation 1", "collocation 2", "collocation 3", "collocation 4"]
+}
+Use "—" for any word-family slot that is not standard or attested. Do not include markdown fences.`;
+
+    const raw = await callGeminiAPI({ promptText: prompt, maxOutputTokens: 1500, expectJson: true });
+    const clean = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const item = JSON.parse(clean);
+    if (!item.word || !item.part_of_speech || !item.meaning_nepali || !Array.isArray(item.examples)) {
+      throw new Error('Incomplete word analysis returned.');
+    }
+    wordResult = { ...item, source: 'gemini' };
+  } catch (e) {
+    wordError = 'Word lookup failed: ' + e.message;
+  } finally {
+    wordBusy = false;
+    if (state.page === 'words') render();
+  }
+}
+
+async function saveCurrentWord() {
+  if (!wordResult) return;
+  const w = { ...wordResult, word: wordKey(wordResult.word), savedAt: new Date().toISOString() };
+  wordSaved[wordKey(w.word)] = w;
+  render();
+  const ok = await saveWordPersistently(w);
+  toast(ok ? `Saved "${w.word}" permanently to your word bank` : `Showing "${w.word}" (storage blocked by browser)`);
+}
+
+function showSavedWord(x) {
+  wordCurrent = decodeURIComponent(x);
+  wordResult = wordSaved[wordKey(wordCurrent)] || null;
+  wordError = '';
+  render();
+  window.scrollTo(0, 0);
+}
+
+async function deleteSavedWord(x) {
+  const k = wordKey(decodeURIComponent(x));
+  if (!await appConfirm(`Delete the saved word “${k}” from your vocabulary library?`)) return;
+  delete wordSaved[k];
+  markWordDeleted(k);
+  persistWords();
+  render();
+  const ok = await deleteWordPersistently(k);
+  toast(ok ? 'Word deleted: ' + k : 'Word removed from view');
+}
+
+function exportMyWords() {
+  download('pte_word_explorer_backup.json', JSON.stringify({ version: 1, items: Object.values(wordSaved) }, null, 2), 'application/json');
+}
+
+async function importMyWords(file) {
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!Array.isArray(data.items)) throw new Error('Invalid vocabulary backup');
+    for (const x of data.items) {
+      if (x.word && x.part_of_speech) {
+        wordSaved[wordKey(x.word)] = x;
+        await saveWordPersistently(x);
+      }
+    }
+    render();
+    toast('Vocabulary imported');
+  } catch (e) {
+    toast('Import failed: ' + e.message);
+  }
+}
+
+// --- Optional multi-device cloud sync (Supabase Auth + row-level protected PostgREST) ---
+// A one-time Supabase project and SQL setup are required. No remote account is assumed.
+const CLOUD_CFG_KEY='pte-cloud-config-v1', CLOUD_AUTH_KEY='pte-cloud-auth-v1', CLOUD_OUTBOX_KEY='pte-cloud-outbox-v1';
+let cloudCfg={url:'https://xzyteqpzfmqnzvjmortz.supabase.co',anonKey:'sb_publishable_AYA7Jc7LkNh5HVmgXmbWoA_nZeNBHbh'},cloudAuth=null,cloudBusy=false,cloudStatus='Cloud sync is optional. Offline data stays on this device.',cloudApplying=false,cloudSyncTimer=null,cloudLastSync=0;
+try{
+ const prior=JSON.parse(localStorage.getItem(CLOUD_CFG_KEY)||'{}');
+ if(prior.url&&prior.anonKey)cloudCfg={...cloudCfg,...prior};
+ cloudAuth=JSON.parse(localStorage.getItem(CLOUD_AUTH_KEY)||'null')
+}catch(e){}
+function cloudOutbox(){try{return JSON.parse(localStorage.getItem(CLOUD_OUTBOX_KEY)||'{}')||{}}catch(e){return {}}}
+function cloudOutboxSave(x){try{localStorage.setItem(CLOUD_OUTBOX_KEY,JSON.stringify(x));return true}catch(e){cloudStatus='Not enough local storage for cloud queue';return false}}
+function cloudQueue(kind,key,payload,deleted=false){
+ if(cloudApplying||!key)return;
+ const out=cloudOutbox(),id=kind+':'+key;
+ out[id]={kind,item_key:key,payload:deleted?null:payload,is_deleted:!!deleted,updated_at:new Date().toISOString()};
+ cloudOutboxSave(out);
+ if(cloudAuth?.access_token&&navigator.onLine){clearTimeout(cloudSyncTimer);cloudSyncTimer=setTimeout(()=>cloudSynchronize(true),1800)}
+}
+function cloudConfigured(){return /^https:\/\/[a-z0-9.-]+\.supabase\.co\/?$/i.test(cloudCfg.url.trim())&&!!cloudCfg.anonKey.trim()}
+function cloudHeaders(token){return {'apikey':cloudCfg.anonKey.trim(),'Authorization':'Bearer '+(token||cloudCfg.anonKey.trim()),'Content-Type':'application/json'}}
+async function cloudFetch(path,options={}){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),17000);
+ try{const r=await fetch(cloudCfg.url.replace(/\/$/,'')+path,{...options,signal:controller.signal,headers:{...cloudHeaders(cloudAuth?.access_token),...(options.headers||{})}});const txt=await r.text();let data;try{data=txt?JSON.parse(txt):null}catch(e){data=txt}
+ if(!r.ok)throw Error((data?.msg||data?.message||data?.error_description||data?.error||('HTTP '+r.status)).toString().slice(0,200));return data;
+ }finally{clearTimeout(timer)}
+}
+function saveCloudCfg(){
+ cloudCfg.url=(document.getElementById('cloudUrl')?.value||'').trim();cloudCfg.anonKey=(document.getElementById('cloudKey')?.value||'').trim();
+ try{localStorage.setItem(CLOUD_CFG_KEY,JSON.stringify(cloudCfg));cloudStatus='Cloud project settings saved. Next, sign in with the same account on both devices.';}catch(e){cloudStatus='Cannot save project settings in this browser.'}render();
+}
+async function cloudSignIn(mode){
+ const email=(document.getElementById('cloudEmail')?.value||'').trim(), password=document.getElementById('cloudPassword')?.value||'';
+ if(!cloudConfigured()){cloudStatus='Save your Supabase project URL and publishable/anon key first.';render();return}
+ if(!email||password.length<6){cloudStatus='Enter your email and a password with at least 6 characters.';render();return}
+ cloudBusy=true;cloudStatus='Connecting account…';render();
+ try{const route=mode==='signup'?'/auth/v1/signup':'/auth/v1/token?grant_type=password';
+ const data=await cloudFetch(route,{method:'POST',body:JSON.stringify({email,password})});
+ if(!data?.access_token){cloudStatus='Account registered. Verify your email, then sign in with the same email/password on both devices.';return}
+ cloudAuth={access_token:data.access_token,refresh_token:data.refresh_token,expires_at:Date.now()+(data.expires_in||3600)*1000,user_id:data.user?.id,email:data.user?.email||email};
+ localStorage.setItem(CLOUD_AUTH_KEY,JSON.stringify(cloudAuth));cloudStatus='Signed in as '+cloudAuth.email+'. Starting sync…';
+ }catch(e){cloudStatus='Account error: '+e.message}finally{cloudBusy=false;render()}
+ if(cloudAuth)await cloudSynchronize();
+}
+function cloudSignOut(){cloudAuth=null;try{localStorage.removeItem(CLOUD_AUTH_KEY)}catch(e){}cloudStatus='Signed out of cloud sync. Offline data remains on this device.';render()}
+async function cloudEnsureToken(){if(!cloudAuth)return false;if(Date.now()+30000<(cloudAuth.expires_at||0))return true;
+ const result=await cloudFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{Authorization:'Bearer '+cloudCfg.anonKey.trim()},body:JSON.stringify({refresh_token:cloudAuth.refresh_token})});
+ cloudAuth={...cloudAuth,access_token:result.access_token,refresh_token:result.refresh_token,expires_at:Date.now()+(result.expires_in||3600)*1000};localStorage.setItem(CLOUD_AUTH_KEY,JSON.stringify(cloudAuth));return true;
+}
+async function cloudLocalInventory(){
+ const rows=[];
+ for(const q of await dbAll())rows.push({kind:'question',item_key:q.id,payload:q});
+ for(const [k,w] of Object.entries(wordSaved))if(!deletedWords().has(k))rows.push({kind:'word',item_key:k,payload:w});
+ for(const [k,v] of Object.entries(saved.scores||{}))rows.push({kind:'score',item_key:k,payload:v});
+ for(const x of personalCollocs)rows.push({kind:'collocation',item_key:phraseKey(x[0]),payload:x});
+ for(const [k,v] of Object.entries(collocNotes))rows.push({kind:'colloc_note',item_key:k,payload:v});
+ if(recallHistory.attempts||recallHistory.needReview?.length)rows.push({kind:'recall',item_key:'history',payload:recallHistory});
+ return rows;
+}
+async function cloudApplyRow(r){
+ const key=r.item_key,kind=r.kind,del=r.is_deleted;
+ if(kind==='question'){
+  if(del){await dbDelete(key)}else if(r.payload){await dbPut(r.payload)}
+ }else if(kind==='word'){
+  if(del){delete wordSaved[key];await deleteWordPersistently(key)}else if(r.payload){wordSaved[key]=r.payload;await saveWordPersistently(r.payload)}
+ }else if(kind==='score'){
+  if(del)delete saved.scores[key];else if(r.payload)saved.scores[key]=r.payload;
+  localStorage.setItem(storeKey,JSON.stringify(saved));
+ }else if(kind==='collocation'){
+  personalCollocs=personalCollocs.filter(x=>phraseKey(x[0])!==key);
+  if(!del&&Array.isArray(r.payload))personalCollocs.push(r.payload);
+  localStorage.setItem('pte_personal_collocations_v2',JSON.stringify(personalCollocs));
+ }else if(kind==='colloc_note'){
+  if(del)delete collocNotes[key];else if(Array.isArray(r.payload))collocNotes[key]=r.payload;
+  localStorage.setItem('pte_colloc_notes_v1',JSON.stringify(collocNotes));
+ }else if(kind==='recall'&&!del&&r.payload){recallHistory=r.payload;localStorage.setItem('pte_recall_v1',JSON.stringify(recallHistory))}
+}
+async function cloudSynchronize(silent=false){
+ if(cloudBusy||!cloudAuth||!cloudConfigured()||!navigator.onLine)return;
+ cloudBusy=true;if(!silent){cloudStatus='Synchronizing changes from both devices…';render()}
+ try{
+  await cloudEnsureToken();
+  const remote=await cloudFetch('/rest/v1/pte_sync_items?select=kind,item_key,payload,is_deleted,updated_at&limit=10000');
+  if(!Array.isArray(remote))throw Error('Cloud returned unexpected response');
+  const remoteMap=new Map(remote.map(x=>[x.kind+':'+x.item_key,x]));
+  const pending=cloudOutbox(),local=await cloudLocalInventory();
+  const updates={...pending};
+  // Existing local data is uploaded only when the cloud has no record or tombstone.
+  for(const x of local){const id=x.kind+':'+x.item_key;if(!remoteMap.has(id)&&!updates[id])updates[id]={...x,is_deleted:false,updated_at:new Date().toISOString()}}
+  cloudApplying=true;
+  try{for(const row of remote){const id=row.kind+':'+row.item_key;
+    // Local changes made while offline win against the previously downloaded cloud snapshot.
+    if(pending[id])continue;
+    await cloudApplyRow(row);
+  }}finally{cloudApplying=false}
+  if(Object.keys(updates).length){
+   const list=Object.values(updates).map(x=>({...x,user_id:cloudAuth.user_id}));
+   // Upload small batches so a large screenshot doesn't break all progress synchronization.
+   for(let i=0;i<list.length;i+=8){const batch=list.slice(i,i+8);
+    await cloudFetch('/rest/v1/pte_sync_items?on_conflict=user_id,kind,item_key',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(batch)});
+    const out=cloudOutbox();for(const x of batch){const id=x.kind+':'+x.item_key;if(out[id]?.updated_at===pending[id]?.updated_at)delete out[id]}cloudOutboxSave(out);
+   }
+  }
+  imageItems=await dbAll();if(imageForm.id&&!imageForm.image&&!imageItems.some(x=>x.id===imageForm.id))imageForm.id=nextAvailableQuestionId();
+  cloudLastSync=Date.now();cloudStatus='✓ Synced '+new Date().toLocaleTimeString()+' · '+imageItems.length+' questions · '+Object.keys(wordSaved).length+' saved words.';
+  if(!silent)toast('Cloud sync complete');
+ }catch(e){cloudStatus='Sync problem: '+e.message+'. Your offline work is still saved on this device.'}
+ finally{cloudBusy=false;if(['sync','images','words','progress','collocations'].includes(state.page))render()}
+}
+function cloudSyncPage(){return `${header('CLOUD SYNC · LAPTOP + PHONE','Keep screenshots, explanations, words, collocations, recall scores and chapter progress together using one personal cloud account.')}
+ <div class="box" style="margin-top:16px"><h2>☁️ Cross-device study sync</h2>
+ <p class="small">You can study and save screenshots offline. Once connected, open the app online to synchronize with your other device. Both devices must use the <b>same Supabase project and the same email/password</b>. This is optional and requires one-time project setup.</p>
+ <div class="hint">${esc(cloudStatus)}</div>
+ <p class="small">For setup: create a free Supabase project, run the included SQL setup in its SQL Editor, and copy its <b>Project URL</b> and <b>publishable (or legacy anon) key</b> below. Never use the service_role/secret key in this HTML app.</p>
+ <div class="two"><div class="field"><label>Supabase project URL</label><input id="cloudUrl" placeholder="https://your-project.supabase.co" value="${esc(cloudCfg.url)}"></div>
+ <div class="field"><label>Supabase publishable / anon key</label><input id="cloudKey" type="password" placeholder="sb_publishable_..." value="${esc(cloudCfg.anonKey)}"></div></div>
+ <div class="toolbar" style="margin-top:10px"><button class="btn primary" onclick="saveCloudCfg()">Save project settings</button><button class="btn outline" onclick="cloudSynchronize()" ${!cloudAuth||cloudBusy?'disabled':''}>↻ Sync now</button></div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+ ${cloudAuth?`<p><b>Signed in:</b> ${esc(cloudAuth.email||'Your account')}</p><div class="toolbar"><button class="btn primary" onclick="cloudSynchronize()" ${cloudBusy?'disabled':''}>☁️ Sync devices</button><button class="btn outline" onclick="cloudSignOut()">Sign out of sync</button></div>`:
+ `<div class="two"><div class="field"><label>Sync account email</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="your@email.com"></div><div class="field"><label>Password (not saved by this app)</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="6+ characters"></div></div>
+ <div class="toolbar" style="margin-top:12px"><button class="btn primary" onclick="cloudSignIn('login')" ${cloudBusy?'disabled':''}>Sign in and sync</button><button class="btn outline" onclick="cloudSignIn('signup')" ${cloudBusy?'disabled':''}>Create sync account</button></div>`}
+ <p class="notice">Cloud sync is not active until configured. The HTML file cannot sync data between devices on its own. The app stores only authentication tokens, not your account password. Sign out on shared devices. Screenshots and study data are uploaded to your Supabase project when you sync.</p>
+ </div>`}
+window.addEventListener('online',()=>cloudSynchronize(true));
+window.addEventListener('focus',()=>{if(Date.now()-cloudLastSync>45000)cloudSynchronize(true)});
+setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-cloudLastSync>60000)cloudSynchronize(true)},60000);
+
+// --- Main Render Loop ---
+function render() {
+  renderNav();
+  const v = document.getElementById('view');
+  v.innerHTML = ({
+    home,
+    cycles,
+    cycle: cyclePage,
+    lesson,
+    collocations,
+    words: wordExplorer,
+    practice,
+    images: imagesPage,
+    progress,
+    sync: cloudSyncPage
+  }[state.page]?.() || home());
+  applyThemeAndZoom();
+
+  if (state.page === 'images') {
+    const drop = document.getElementById('dropArea');
+    if (drop) {
+      drop.ondragover = e => { e.preventDefault(); drop.style.borderColor = 'var(--blue)'; };
+      drop.ondragleave = () => { drop.style.borderColor = ''; };
+      drop.ondrop = e => {
+        e.preventDefault();
+        drop.style.borderColor = '';
+        uploadImage(e.dataTransfer.files[0]);
+      };
+    }
+  }
+}
+
+document.addEventListener('paste', e => {
+  if (state.page !== 'images') return;
+  const file = Array.from(e.clipboardData?.items || []).find(i => i.type.startsWith('image/'))?.getAsFile();
+  if (file) {
+    e.preventDefault();
+    uploadImage(file);
+  }
+});
+
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') {const modal=document.getElementById('modalRoot');if(modal?.innerHTML&&!document.getElementById('confirmShade'))closeModal();return;}
+  if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const tag=(document.activeElement?.tagName||'').toLowerCase();
+  if(['input','textarea','select'].includes(tag)||document.activeElement?.isContentEditable)return;
+  const search = state.page==='images'?document.getElementById('imageSearch'):state.page==='collocations'?document.querySelector('.search'):state.page==='words'?document.getElementById('wordEntry'):null;
+  if(search){e.preventDefault();search.focus();search.select?.();}
+});
+render();
+refreshImages();
+loadSavedWords();
+setTimeout(()=>cloudSynchronize(true),900);
+</script>
+</body>
+</html>
